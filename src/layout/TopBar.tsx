@@ -8,13 +8,16 @@ import {
   User,
   MapPin,
   Store,
+  X,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { useCart } from "@/features/cart/store"
 import { useWishlist } from "@/features/wishlist/store"
+import { useAuth } from "@/features/auth/store"
 import { useUI } from "@/features/ui/store"
+import SearchSuggestions from "@/features/search/SearchSuggestions"
 import { cn } from "@/lib/utils"
 
 export default function TopBar() {
@@ -24,9 +27,13 @@ export default function TopBar() {
   const wishlistCount = useWishlist((s) => s.items.length)
   const deliveryMode = useUI((s) => s.deliveryMode)
   const setDeliveryMode = useUI((s) => s.setDeliveryMode)
+  const isSignedIn = useAuth((s) => s.isSignedIn)
+  const user = useAuth((s) => s.user)
 
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const searchWrapperRef = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState("")
+  const [showSuggestions, setShowSuggestions] = useState(false)
 
   // Keyboard shortcut: "/" focuses search
   useEffect(() => {
@@ -38,17 +45,40 @@ export default function TopBar() {
       ) {
         e.preventDefault()
         searchInputRef.current?.focus()
+        setShowSuggestions(true)
       }
     }
     window.addEventListener("keydown", handler)
     return () => window.removeEventListener("keydown", handler)
   }, [])
 
+  // Close suggestions on outside click
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (
+        searchWrapperRef.current &&
+        !searchWrapperRef.current.contains(e.target as Node)
+      ) {
+        setShowSuggestions(false)
+      }
+    }
+    document.addEventListener("mousedown", handler)
+    return () => document.removeEventListener("mousedown", handler)
+  }, [])
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (query.trim()) {
       navigate(`/search?q=${encodeURIComponent(query.trim())}`)
+      setShowSuggestions(false)
+      searchInputRef.current?.blur()
     }
+  }
+
+  const handleSuggestionPick = (to: string) => {
+    setShowSuggestions(false)
+    setQuery("")
+    navigate(to)
   }
 
   return (
@@ -94,20 +124,47 @@ export default function TopBar() {
         </div>
 
         {/* Search */}
-        <form onSubmit={handleSearch} className="flex-1 max-w-2xl relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A5A6D] pointer-events-none" />
-          <Input
-            ref={searchInputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search medicines, health products, brands..."
-            className="pl-11 pr-20 h-11 rounded-full border-gray-200 bg-gray-50 focus-visible:bg-white text-sm"
-          />
-          <kbd className="hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 items-center gap-1 rounded border border-gray-200 bg-white px-1.5 py-0.5 text-[10px] text-gray-400 font-mono">
-            /
-          </kbd>
-        </form>
+        <div ref={searchWrapperRef} className="flex-1 max-w-2xl relative">
+          <form onSubmit={handleSearch}>
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A5A6D] pointer-events-none" />
+            <Input
+              ref={searchInputRef}
+              type="text"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                setShowSuggestions(true)
+              }}
+              onFocus={() => setShowSuggestions(true)}
+              placeholder="Search medicines, health products, brands..."
+              className="pl-11 pr-20 h-11 rounded-full border-gray-200 bg-gray-50 focus-visible:bg-white text-sm"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("")
+                  searchInputRef.current?.focus()
+                }}
+                aria-label="Clear search"
+                className="absolute right-12 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center"
+              >
+                <X className="w-3 h-3 text-[#4A5A6D]" />
+              </button>
+            )}
+            <kbd className="hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 items-center gap-1 rounded border border-gray-200 bg-white px-1.5 py-0.5 text-[10px] text-gray-400 font-mono">
+              /
+            </kbd>
+          </form>
+
+          {showSuggestions && (
+            <SearchSuggestions
+              query={query}
+              onPick={handleSuggestionPick}
+              onClose={() => setShowSuggestions(false)}
+            />
+          )}
+        </div>
 
         {/* Right: Icons */}
         <div className="flex items-center gap-1 shrink-0">
@@ -156,12 +213,25 @@ export default function TopBar() {
 
           <div className="w-px h-8 bg-gray-200 mx-1" />
 
-          <Button variant="outline-cyan" size="default" asChild className="rounded-full">
-            <Link to="/account">
-              <User className="w-4 h-4" />
-              <span className="hidden lg:inline">Sign in</span>
-            </Link>
-          </Button>
+          {/* Conditional Sign in / Account button */}
+          {isSignedIn ? (
+            <Button variant="outline-cyan" size="default" asChild className="rounded-full">
+              <Link to="/account">
+                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#1a3a6e] to-[#3ab3e8] text-white text-[10px] font-bold flex items-center justify-center">
+                  {user?.firstName?.[0] ?? "U"}
+                  {user?.lastName?.[0] ?? ""}
+                </div>
+                <span className="hidden lg:inline">Account</span>
+              </Link>
+            </Button>
+          ) : (
+            <Button variant="outline-cyan" size="default" asChild className="rounded-full">
+              <Link to="/auth">
+                <User className="w-4 h-4" />
+                <span className="hidden lg:inline">Sign in</span>
+              </Link>
+            </Button>
+          )}
         </div>
       </div>
     </header>

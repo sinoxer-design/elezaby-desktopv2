@@ -9,6 +9,7 @@ const CartPage = lazy(() => import("@/pages/cart/CartPage"))
 const CheckoutPage = lazy(() => import("@/pages/checkout/CheckoutPage"))
 const AccountPage = lazy(() => import("@/pages/account/AccountPage"))
 const SearchResultsPage = lazy(() => import("@/pages/search/SearchResultsPage"))
+const AuthPage = lazy(() => import("@/pages/auth/AuthPage"))
 
 function PageFallback() {
   return (
@@ -22,6 +23,17 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Immersive routes — no global chrome */}
+        <Route
+          path="/auth"
+          element={
+            <Suspense fallback={<PageFallback />}>
+              <AuthPage />
+            </Suspense>
+          }
+        />
+
+        {/* Routes with global chrome */}
         <Route element={<RootLayout />}>
           <Route
             path="/"

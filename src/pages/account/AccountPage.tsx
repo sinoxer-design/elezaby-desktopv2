@@ -1,5 +1,5 @@
-import { useState } from "react"
-import { Link, useParams } from "react-router-dom"
+import { useEffect, useState } from "react"
+import { Link, useNavigate, useParams } from "react-router-dom"
 import {
   User,
   Package,
@@ -24,10 +24,10 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { useWishlist } from "@/features/wishlist/store"
+import { useAuth, type AuthUser } from "@/features/auth/store"
 import ProductGrid from "@/features/product-card/ProductGrid"
 import { cn, formatPrice } from "@/lib/utils"
 import {
-  mockUser,
   mockOrders,
   mockAddresses,
   mockFamily,
@@ -63,9 +63,20 @@ const statusConfig: Record<Order["status"], { label: string; variant: "success" 
 }
 
 export default function AccountPage() {
+  const navigate = useNavigate()
   const params = useParams<{ tab?: string }>()
   const current = (params.tab as TabKey) ?? "dashboard"
   const wishlist = useWishlist((s) => s.items)
+  const isSignedIn = useAuth((s) => s.isSignedIn)
+  const user = useAuth((s) => s.user)
+  const signOut = useAuth((s) => s.signOut)
+
+  // Redirect unsigned users to the auth flow
+  useEffect(() => {
+    if (!isSignedIn) navigate("/auth", { replace: true })
+  }, [isSignedIn, navigate])
+
+  if (!isSignedIn || !user) return null
 
   return (
     <div className="main-container py-8">
@@ -74,17 +85,18 @@ export default function AccountPage() {
         <aside className="col-span-12 lg:col-span-3">
           <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden lg:sticky lg:top-[calc(72px+48px+16px)]">
             <div className="bg-gradient-to-br from-[#1a3a6e] to-[#2a4a7e] p-6 text-white">
-              <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mb-3">
-                <User className="w-7 h-7" />
+              <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mb-3 text-lg font-bold">
+                {user.firstName?.[0] ?? "U"}
+                {user.lastName?.[0] ?? ""}
               </div>
               <p className="font-semibold">
-                {mockUser.firstName} {mockUser.lastName}
+                {user.firstName} {user.lastName}
               </p>
-              <p className="text-xs text-white/70">{mockUser.email}</p>
+              <p className="text-xs text-white/70">{user.email}</p>
               <div className="mt-3 flex items-center gap-1.5 bg-white/10 rounded-full px-3 py-1 w-fit">
                 <Award className="w-3.5 h-3.5 text-[#a5e3fb]" />
                 <span className="text-xs font-semibold">
-                  {mockUser.loyaltyPoints} points
+                  {(user.loyaltyPoints ?? 0).toLocaleString()} points
                 </span>
               </div>
             </div>
@@ -111,6 +123,10 @@ export default function AccountPage() {
               ))}
               <button
                 type="button"
+                onClick={() => {
+                  signOut()
+                  navigate("/")
+                }}
                 className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 w-full mt-2 border-t border-gray-100 pt-4"
               >
                 <LogOut className="w-4 h-4" />
@@ -122,13 +138,13 @@ export default function AccountPage() {
 
         {/* Content */}
         <div className="col-span-12 lg:col-span-9">
-          {current === "dashboard" && <DashboardTab />}
+          {current === "dashboard" && <DashboardTab user={user} />}
           {current === "orders" && <OrdersTab />}
           {current === "addresses" && <AddressesTab />}
           {current === "wishlist" && <WishlistTab items={wishlist} />}
           {current === "prescriptions" && <PrescriptionsTab />}
           {current === "family" && <FamilyTab />}
-          {current === "settings" && <SettingsTab />}
+          {current === "settings" && <SettingsTab user={user} />}
         </div>
       </div>
     </div>
@@ -137,7 +153,7 @@ export default function AccountPage() {
 
 // ─── Tabs ───────────────────────────────────────────────────────────────────
 
-function DashboardTab() {
+function DashboardTab({ user }: { user: AuthUser }) {
   const totalSpent = mockOrders.reduce((s, o) => s + o.total, 0)
   const delivered = mockOrders.filter((o) => o.status === "delivered").length
 
@@ -162,7 +178,7 @@ function DashboardTab() {
     },
     {
       label: "Loyalty points",
-      value: mockUser.loyaltyPoints.toLocaleString(),
+      value: (user.loyaltyPoints ?? 0).toLocaleString(),
       Icon: Award,
       tint: "bg-amber-50 text-amber-600",
     },
@@ -172,7 +188,7 @@ function DashboardTab() {
     <div className="space-y-6">
       <div>
         <h1 className="font-heading text-2xl font-bold text-[#0F1C2E]">
-          Welcome back, {mockUser.firstName}
+          Welcome back, {user.firstName}
         </h1>
         <p className="text-sm text-[#4A5A6D] mt-1">
           Here's a quick overview of your recent activity.
@@ -569,9 +585,9 @@ function FamilyTab() {
   )
 }
 
-function SettingsTab() {
-  const [emailNotifs, setEmailNotifs] = useState(true)
-  const [smsNotifs, setSmsNotifs] = useState(true)
+function SettingsTab({ user }: { user: AuthUser }) {
+  const [emailNotifs, setEmailNotifs] = useState(user.notifyEmail ?? true)
+  const [smsNotifs, setSmsNotifs] = useState(user.notifySms ?? true)
   const [twoFactor, setTwoFactor] = useState(false)
 
   return (
@@ -581,10 +597,10 @@ function SettingsTab() {
           Personal information
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <SettingField label="First name" value={mockUser.firstName} />
-          <SettingField label="Last name" value={mockUser.lastName} />
-          <SettingField label="Email" value={mockUser.email} />
-          <SettingField label="Phone" value={mockUser.phone} />
+          <SettingField label="First name" value={user.firstName} />
+          <SettingField label="Last name" value={user.lastName} />
+          <SettingField label="Email" value={user.email} />
+          <SettingField label="Phone" value={user.phone ?? "Not set"} />
         </div>
       </div>
 
