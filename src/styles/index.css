@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Elezaby Brand Colors — exact values from v1 */
+    --elezaby-primary: 216 62% 27%; /* #1a3a6e - Dark Navy Blue */
+    --elezaby-accent: 197 78% 57%; /* #3ab3e8 - Light Blue */
+    --elezaby-primary-light: 216 62% 35%;
+    --elezaby-accent-light: 197 78% 65%;
+
+    --background: 210 20% 98%; /* #F6F8FA */
+    --foreground: 216 62% 15%; /* #0F1C2E */
+    --card: 0 0% 100%;
+    --card-foreground: 216 62% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 62% 15%;
+    --primary: 216 62% 27%; /* navy */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 197 78% 95%;
+    --secondary-foreground: 216 62% 27%;
+    --muted: 210 20% 94%;
+    --muted-foreground: 216 30% 40%;
+    --accent: 197 78% 57%; /* cyan */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 216 30% 88%;
+    --input: 216 30% 88%;
+    --ring: 197 78% 57%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* =========================================================
+   Custom scrollbar
+   ========================================================= */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a3a6e;
+  border-radius: 5px;
+  border: 2px solid #f1f5f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #142c54;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   Line clamp utilities
+   ========================================================= */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =========================================================
+   Focus styles — keyboard-first desktop
+   ========================================================= */
+*:focus-visible {
+  outline: 2px solid rgba(58, 179, 232, 0.5);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   Button active
+   ========================================================= */
+button:active {
+  transform: scale(0.98);
+}
+
+button,
+[role="button"] {
+  user-select: none;
+}
+
+img {
+  background-color: #f1f5f9;
+}
+
+/* =========================================================
+   Content container — centered, max-width for reading column
+   ========================================================= */
+.main-container {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+@media (max-width: 1023px) {
+  .main-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* =========================================================
+   Brand color shortcuts (also available via tailwind 'elezaby-*')
+   ========================================================= */
+.bg-elezaby-navy    { background-color: #1a3a6e; }
+.bg-elezaby-cyan    { background-color: #3ab3e8; }
+.text-elezaby-navy  { color: #1a3a6e; }
+.text-elezaby-cyan  { color: #3ab3e8; }
+.border-elezaby-navy { border-color: #1a3a6e; }
+.border-elezaby-cyan { border-color: #3ab3e8; }
+
+/* =========================================================
+   Gradients from v1 (preserved)
+   ========================================================= */
+.badge-discount {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+.badge-promo {
+  background: linear-gradient(135deg, #3ab3e8 0%, #1a3a6e 100%);
+}
+.gradient-text {
+  background: linear-gradient(135deg, #3ab3e8 0%, #1a3a6e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =========================================================
+   Shimmer for skeleton loaders
+   ========================================================= */
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #f8fafc 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* =========================================================
+   Hover lift (used by cards)
+   ========================================================= */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================================================
+   Section heading
+   ========================================================= */
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: #0F1C2E;
+}
+
+/* Hide scrollbars on horizontal-only tab strips */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
