@@ -11,7 +11,6 @@ import {
   LogOut,
   TrendingUp,
   Wallet,
-  Award,
   Edit2,
   Plus,
   Upload,
@@ -93,12 +92,6 @@ export default function AccountPage() {
                 {user.firstName} {user.lastName}
               </p>
               <p className="text-xs text-white/70">{user.email}</p>
-              <div className="mt-3 flex items-center gap-1.5 bg-white/10 rounded-full px-3 py-1 w-fit">
-                <Award className="w-3.5 h-3.5 text-[#a5e3fb]" />
-                <span className="text-xs font-semibold">
-                  {(user.loyaltyPoints ?? 0).toLocaleString()} points
-                </span>
-              </div>
             </div>
             <nav className="p-3 space-y-1">
               {tabs.map(({ key, label, Icon }) => (
@@ -156,6 +149,7 @@ export default function AccountPage() {
 function DashboardTab({ user }: { user: AuthUser }) {
   const totalSpent = mockOrders.reduce((s, o) => s + o.total, 0)
   const delivered = mockOrders.filter((o) => o.status === "delivered").length
+  const processing = mockOrders.filter((o) => o.status === "processing").length
 
   const stats = [
     {
@@ -171,16 +165,16 @@ function DashboardTab({ user }: { user: AuthUser }) {
       tint: "bg-green-50 text-green-600",
     },
     {
+      label: "In progress",
+      value: processing.toString(),
+      Icon: Clock,
+      tint: "bg-amber-50 text-amber-600",
+    },
+    {
       label: "Total spent",
       value: formatPrice(totalSpent),
       Icon: Wallet,
       tint: "bg-[#1a3a6e]/10 text-[#1a3a6e]",
-    },
-    {
-      label: "Loyalty points",
-      value: (user.loyaltyPoints ?? 0).toLocaleString(),
-      Icon: Award,
-      tint: "bg-amber-50 text-amber-600",
     },
   ]
 

@@ -104,7 +104,6 @@ export default function AuthPage() {
       interests,
       notifyEmail,
       notifySms,
-      loyaltyPoints: 200, // welcome bonus
     }
     signIn(user)
     setStep("success")
@@ -120,7 +119,6 @@ export default function AuthPage() {
           lastName: lastName || "Doe",
           email: email || "john.doe@example.com",
           phone: "01234567890",
-          loyaltyPoints: 1240,
         })
         setStep("success")
       } else {
@@ -257,7 +255,7 @@ export default function AuthPage() {
               <div className="text-center">
                 <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] bg-[#3ab3e8]/10 text-[#3ab3e8] px-3 py-1 rounded-full mb-5">
                   <Sparkles className="w-3 h-3" />
-                  Welcome bonus: 200 loyalty points
+                  Free to join · 60-second signup
                 </div>
                 <h2 className="font-heading text-3xl font-bold text-[#0F1C2E] mb-2">
                   Get started in 60 seconds
@@ -591,7 +589,7 @@ export default function AuthPage() {
                 </h2>
                 <p className="text-sm text-[#4A5A6D] mb-6">
                   {mode === "signup"
-                    ? "Your account is ready. We've added 200 loyalty points as a welcome gift."
+                    ? "Your account is ready. Let's find what keeps you healthy."
                     : "Welcome back. Let's keep you healthy."}
                 </p>
 

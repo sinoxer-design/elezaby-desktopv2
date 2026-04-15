@@ -24,7 +24,6 @@ export const mockUser = {
   phone: "01234567890",
   dob: "1990-01-15",
   gender: "Male",
-  loyaltyPoints: 1240,
 }
 
 export const mockOrders: Order[] = [

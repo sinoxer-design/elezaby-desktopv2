@@ -11,7 +11,6 @@ export interface AuthUser {
   interests?: string[]
   notifyEmail?: boolean
   notifySms?: boolean
-  loyaltyPoints?: number
 }
 
 interface AuthState {
