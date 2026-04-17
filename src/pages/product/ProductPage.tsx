@@ -78,9 +78,6 @@ export default function ProductPage() {
 
   const thumbs = [0, 1, 2, 3]
 
-  // Brand initial used in the warm sand placeholder tile (per DESIGN.md §8)
-  const initial = (product.brand?.[0] ?? product.name?.[0] ?? "E").toUpperCase()
-
   return (
     <div className="main-container py-10">
       {/* Breadcrumbs with gold separators */}

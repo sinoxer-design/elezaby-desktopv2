@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 import { useParams, useLocation, Link } from "react-router-dom"
-import { ChevronRight, X } from "lucide-react"
+import { X } from "lucide-react"
 import { products } from "@/data/products"
 import { categories, brands } from "@/data/categories"
 import ProductGrid from "@/features/product-card/ProductGrid"
@@ -60,8 +60,8 @@ export default function ListingPage() {
   const params = useParams<{ slug?: string }>()
   const location = useLocation()
 
-  // Derive page title, eyebrow, dek, initial filters, initial product set
-  const { title, eyebrow, dek, base, initialFilters, isCategoryPage } = useMemo(() => {
+  // Derive page title, dek, initial filters, initial product set
+  const { title, dek, base, initialFilters } = useMemo(() => {
     if (location.pathname.startsWith("/deals")) {
       return {
         title: "Deals & Savings",

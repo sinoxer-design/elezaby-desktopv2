@@ -59,9 +59,6 @@ export default function ProductCard({ product, className, compact }: ProductCard
     openCompare(product)
   }
 
-  // Brand initial for the warm sand placeholder tile (per DESIGN.md §8)
-  const initial = (product.brand?.[0] ?? product.name?.[0] ?? "E").toUpperCase()
-
   return (
     <Link
       to={`/product/${product.slug}`}

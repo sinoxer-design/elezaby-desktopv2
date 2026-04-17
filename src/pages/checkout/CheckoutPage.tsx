@@ -38,10 +38,6 @@ type DeliveryWindow = "next" | "schedule"
 type DeliveryPreference = "leave-at-door" | "no-bell" | null
 type PaymentMethod = "cod" | "card" | "visa-on-delivery" | "payment-link" | "saved-card"
 
-function brandGlyph(brand: string) {
-  return (brand?.[0] ?? "E").toUpperCase()
-}
-
 export default function CheckoutPage() {
   const navigate = useNavigate()
   const items = useCartItems()

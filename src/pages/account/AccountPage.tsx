@@ -21,7 +21,6 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
 import { useWishlistItems } from "@/features/wishlist/store"
 import { useAuth, type AuthUser } from "@/features/auth/store"
 import ProductGrid from "@/features/product-card/ProductGrid"
@@ -33,7 +32,7 @@ import {
   mockPrescriptions,
 } from "@/data/account"
 import { bestSellers } from "@/data/products"
-import type { Order } from "@/types"
+import type { Order, Product } from "@/types"
 
 type TabKey =
   | "dashboard"
@@ -529,11 +528,7 @@ function AddressesTab() {
   )
 }
 
-function WishlistTab({
-  items,
-}: {
-  items: ReturnType<typeof useWishlist.getState>["items"]
-}) {
+function WishlistTab({ items }: { items: Product[] }) {
   return (
     <div className="space-y-6">
       <header>

@@ -1,45 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import {
-  Baby,
-  User,
-  Sparkles,
-  Pill,
-  Stethoscope,
-  Eye,
-  Scissors,
-  Heart,
-  Brain,
-  Thermometer,
-  Activity,
-  Flower2,
-  Flame,
-  AlertCircle,
-  Dumbbell,
-  BatteryWarning,
-} from "lucide-react"
-import type { LucideIcon } from "lucide-react"
 import { categories, symptoms } from "@/data/categories"
 import { cn } from "@/lib/utils"
-
-const iconMap: Record<string, LucideIcon> = {
-  Baby,
-  User,
-  Sparkles,
-  Pill,
-  Stethoscope,
-  Eye,
-  Scissors,
-  Heart,
-  Brain,
-  Thermometer,
-  Activity,
-  Flower2,
-  Flame,
-  AlertCircle,
-  Dumbbell,
-  BatteryWarning,
-}
 
 export default function CategoryTiles() {
   const [tab, setTab] = useState<"categories" | "symptoms">("symptoms")
