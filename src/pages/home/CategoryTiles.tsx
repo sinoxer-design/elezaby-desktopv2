@@ -42,31 +42,46 @@ const iconMap: Record<string, LucideIcon> = {
 }
 
 export default function CategoryTiles() {
-  const [tab, setTab] = useState<"categories" | "symptoms">("categories")
+  const [tab, setTab] = useState<"categories" | "symptoms">("symptoms")
 
   const items =
     tab === "categories"
-      ? categories.map((c) => ({ slug: c.slug, name: c.name, icon: c.icon, to: `/categories/${c.slug}` }))
-      : symptoms.map((s) => ({ slug: s.slug, name: s.name, icon: s.icon, to: `/search?q=${s.name}` }))
+      ? categories.map((c) => ({
+          slug: c.slug,
+          name: c.name,
+          icon: c.icon,
+          to: `/categories/${c.slug}`,
+          image: `/categories/${c.slug}.jpg`,
+        }))
+      : symptoms.map((s) => ({
+          slug: s.slug,
+          name: s.name,
+          icon: s.icon,
+          to: `/search?q=${s.name}`,
+          image: `/symptoms/${s.slug}.jpg`,
+        }))
 
   return (
     <section>
-      <div className="flex items-end justify-between mb-6">
+      <div className="flex items-end justify-between mb-8">
         <div>
-          <h2 className="section-title text-2xl">Shop by need</h2>
-          <p className="text-sm text-[#4A5A6D] mt-1">
+          <span className="eyebrow text-elezaby-gold mb-2 block">Curated Aisles</span>
+          <h2 className="font-heading text-3xl lg:text-4xl font-semibold text-elezaby-navy tracking-tight">
+            Shop by need
+          </h2>
+          <p className="text-sm text-elezaby-taupe mt-2 max-w-md">
             Browse by category or find relief for a specific symptom.
           </p>
         </div>
-        <div className="flex items-center bg-gray-100 rounded-full p-1">
+        <div className="flex items-center bg-white border border-elezaby-sand rounded-full p-1 shadow-card">
           <button
             type="button"
             onClick={() => setTab("categories")}
             className={cn(
-              "px-4 py-1.5 rounded-full text-sm font-medium transition-all",
+              "px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.18em] transition-all",
               tab === "categories"
-                ? "bg-white text-[#1a3a6e] shadow-sm"
-                : "text-[#4A5A6D] hover:text-[#1a3a6e]"
+                ? "bg-elezaby-navy text-ivory shadow-card"
+                : "text-elezaby-taupe hover:text-elezaby-navy"
             )}
           >
             Categories
@@ -75,10 +90,10 @@ export default function CategoryTiles() {
             type="button"
             onClick={() => setTab("symptoms")}
             className={cn(
-              "px-4 py-1.5 rounded-full text-sm font-medium transition-all",
+              "px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.18em] transition-all",
               tab === "symptoms"
-                ? "bg-white text-[#1a3a6e] shadow-sm"
-                : "text-[#4A5A6D] hover:text-[#1a3a6e]"
+                ? "bg-elezaby-navy text-ivory shadow-card"
+                : "text-elezaby-taupe hover:text-elezaby-navy"
             )}
           >
             Symptoms
@@ -88,17 +103,22 @@ export default function CategoryTiles() {
 
       <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
         {items.slice(0, 8).map((item) => {
-          const Icon = iconMap[item.icon] ?? Sparkles
           return (
             <Link
               key={item.slug}
               to={item.to}
-              className="group bg-white rounded-2xl p-5 border border-gray-100 hover-lift hover:border-[#3ab3e8]/40 hover:shadow-card-hover text-center"
+              className="group bg-white rounded-2xl overflow-hidden border border-elezaby-sand hover:border-elezaby-cyan shadow-card hover:shadow-card-hover hover-lift text-center transition-all"
             >
-              <div className="w-14 h-14 mx-auto mb-3 rounded-full bg-[#3ab3e8]/10 group-hover:bg-[#1a3a6e] flex items-center justify-center transition-colors">
-                <Icon className="w-6 h-6 text-[#1a3a6e] group-hover:text-white transition-colors" />
+              <div className="aspect-square bg-elezaby-sand overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
-              <p className="text-xs font-semibold text-[#0F1C2E] leading-tight">
+              <p className="font-semibold text-elezaby-navy text-xs px-2 py-3 leading-tight">
                 {item.name}
               </p>
             </Link>

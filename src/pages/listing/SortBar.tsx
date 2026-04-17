@@ -38,10 +38,17 @@ export default function SortBar({
   onViewChange,
 }: SortBarProps) {
   return (
-    <div className="flex items-center justify-between bg-white rounded-2xl border border-gray-100 px-4 py-3 mb-5">
-      <p className="text-sm text-[#4A5A6D]">
-        Showing <span className="font-semibold text-[#0F1C2E]">{shownCount}</span> of{" "}
-        <span className="font-semibold text-[#0F1C2E]">{totalCount}</span> products
+    <div className="flex items-center justify-between bg-white rounded-full border border-elezaby-sand shadow-card px-5 py-2.5">
+      <p className="text-sm text-elezaby-taupe">
+        Showing{" "}
+        <span className="font-heading font-semibold text-elezaby-navy">
+          {shownCount}
+        </span>{" "}
+        of{" "}
+        <span className="font-heading font-semibold text-elezaby-navy">
+          {totalCount}
+        </span>{" "}
+        products
       </p>
 
       <div className="flex items-center gap-3">
@@ -50,7 +57,7 @@ export default function SortBar({
           <select
             value={sort}
             onChange={(e) => onSortChange(e.target.value as SortKey)}
-            className="appearance-none bg-gray-50 border border-gray-200 rounded-lg pl-3 pr-8 py-1.5 text-sm text-[#1a3a6e] font-medium cursor-pointer hover:border-[#3ab3e8] focus:outline-none focus:border-[#3ab3e8] focus:ring-2 focus:ring-[#3ab3e8]/20"
+            className="appearance-none bg-white border border-elezaby-sand rounded-full pl-4 pr-10 py-2 text-sm text-elezaby-navy font-medium cursor-pointer hover:border-elezaby-gold focus:outline-none focus:border-elezaby-gold transition-colors"
           >
             {sortOptions.map((o) => (
               <option key={o.key} value={o.key}>
@@ -58,21 +65,21 @@ export default function SortBar({
               </option>
             ))}
           </select>
-          <ChevronDown className="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4A5A6D] pointer-events-none" />
+          <ChevronDown className="w-3.5 h-3.5 absolute right-3.5 top-1/2 -translate-y-1/2 text-elezaby-gold pointer-events-none" />
         </div>
 
         {/* View toggle */}
-        <div className="flex items-center bg-gray-50 rounded-lg p-0.5">
+        <div className="flex items-center bg-elezaby-sand/60 rounded-full p-0.5 border border-elezaby-sand">
           <button
             type="button"
             onClick={() => onViewChange("grid")}
             aria-label="Grid view"
             aria-pressed={view === "grid"}
             className={cn(
-              "w-8 h-7 flex items-center justify-center rounded-md transition-colors",
+              "w-9 h-8 flex items-center justify-center rounded-full transition-colors",
               view === "grid"
-                ? "bg-white text-[#1a3a6e] shadow-sm"
-                : "text-[#4A5A6D] hover:text-[#1a3a6e]"
+                ? "bg-white text-elezaby-gold shadow-sm"
+                : "text-elezaby-taupe hover:text-elezaby-navy"
             )}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -83,10 +90,10 @@ export default function SortBar({
             aria-label="List view"
             aria-pressed={view === "list"}
             className={cn(
-              "w-8 h-7 flex items-center justify-center rounded-md transition-colors",
+              "w-9 h-8 flex items-center justify-center rounded-full transition-colors",
               view === "list"
-                ? "bg-white text-[#1a3a6e] shadow-sm"
-                : "text-[#4A5A6D] hover:text-[#1a3a6e]"
+                ? "bg-white text-elezaby-gold shadow-sm"
+                : "text-elezaby-taupe hover:text-elezaby-navy"
             )}
           >
             <List className="w-3.5 h-3.5" />

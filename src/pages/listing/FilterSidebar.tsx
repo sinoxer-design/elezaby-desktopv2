@@ -1,4 +1,5 @@
-import { SlidersHorizontal, Star, X } from "lucide-react"
+import { useState } from "react"
+import { ChevronDown, SlidersHorizontal, Star, X, Check } from "lucide-react"
 import { brands, categories } from "@/data/categories"
 import { cn, formatPrice } from "@/lib/utils"
 import type { Category } from "@/types"
@@ -57,13 +58,15 @@ export default function FilterSidebar({
   }
 
   return (
-    <aside className="bg-white rounded-2xl border border-gray-100 p-5 lg:sticky lg:top-[calc(72px+48px+16px)]">
-      <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-2">
-          <SlidersHorizontal className="w-4 h-4 text-[#1a3a6e]" />
-          <h2 className="font-heading font-semibold text-[#0F1C2E]">Filters</h2>
+    <aside className="bg-white rounded-3xl border border-elezaby-sand shadow-card p-6 lg:sticky lg:top-[calc(72px+48px+16px)]">
+      <div className="flex items-center justify-between pb-5 border-b border-elezaby-sand">
+        <div className="flex items-center gap-2.5">
+          <SlidersHorizontal className="w-4 h-4 text-elezaby-gold" />
+          <h2 className="font-heading text-lg font-semibold text-elezaby-navy">
+            Refine
+          </h2>
           {activeCount > 0 && (
-            <span className="bg-[#3ab3e8] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+            <span className="bg-elezaby-navy text-ivory text-[10px] font-bold px-2 py-0.5 rounded-full">
               {activeCount}
             </span>
           )}
@@ -72,7 +75,7 @@ export default function FilterSidebar({
           <button
             type="button"
             onClick={onReset}
-            className="flex items-center gap-1 text-xs text-[#4A5A6D] hover:text-[#1a3a6e]"
+            className="flex items-center gap-1 text-xs text-elezaby-taupe hover:text-elezaby-gold transition-colors"
           >
             <X className="w-3 h-3" />
             Clear
@@ -80,55 +83,43 @@ export default function FilterSidebar({
         )}
       </div>
 
-      <div className="space-y-6 text-sm">
+      <div className="text-sm divide-y divide-elezaby-sand">
         {/* Category */}
-        <FilterGroup title="Category">
-          <div className="space-y-2">
+        <FilterGroup title="Category" defaultOpen>
+          <div className="space-y-2.5">
             {categories.map((c) => (
-              <label
+              <PremiumCheckbox
                 key={c.slug}
-                className="flex items-center gap-2 cursor-pointer text-[#4A5A6D] hover:text-[#1a3a6e]"
-              >
-                <input
-                  type="checkbox"
-                  checked={filters.categories.includes(c.slug)}
-                  onChange={() => toggleCategory(c.slug)}
-                  className="accent-[#3ab3e8] w-3.5 h-3.5"
-                />
-                <span>{c.name}</span>
-              </label>
+                checked={filters.categories.includes(c.slug)}
+                onChange={() => toggleCategory(c.slug)}
+                label={c.name}
+              />
             ))}
           </div>
         </FilterGroup>
 
         {/* Brand */}
-        <FilterGroup title="Brand">
-          <div className="space-y-2 max-h-48 overflow-y-auto">
+        <FilterGroup title="Brand" defaultOpen>
+          <div className="space-y-2.5 max-h-56 overflow-y-auto pr-1">
             {brands.map((b) => (
-              <label
+              <PremiumCheckbox
                 key={b.slug}
-                className="flex items-center gap-2 cursor-pointer text-[#4A5A6D] hover:text-[#1a3a6e]"
-              >
-                <input
-                  type="checkbox"
-                  checked={filters.brands.includes(b.name)}
-                  onChange={() => toggleBrand(b.name)}
-                  className="accent-[#3ab3e8] w-3.5 h-3.5"
-                />
-                <span>{b.name}</span>
-              </label>
+                checked={filters.brands.includes(b.name)}
+                onChange={() => toggleBrand(b.name)}
+                label={b.name}
+              />
             ))}
           </div>
         </FilterGroup>
 
         {/* Price */}
-        <FilterGroup title="Price range">
+        <FilterGroup title="Price range" defaultOpen>
           <div className="px-1">
-            <div className="flex justify-between text-xs mb-2">
-              <span className="text-[#4A5A6D]">
+            <div className="flex justify-between text-xs mb-3 font-medium">
+              <span className="text-elezaby-taupe">
                 {formatPrice(filters.priceMin)}
               </span>
-              <span className="text-[#1a3a6e] font-semibold">
+              <span className="text-elezaby-navy">
                 {formatPrice(filters.priceMax)}
               </span>
             </div>
@@ -141,7 +132,7 @@ export default function FilterSidebar({
               onChange={(e) =>
                 onChange({ ...filters, priceMax: Number(e.target.value) })
               }
-              className="w-full accent-[#3ab3e8]"
+              className="elezaby-slider w-full"
             />
           </div>
         </FilterGroup>
@@ -162,21 +153,21 @@ export default function FilterSidebar({
                     })
                   }
                   className={cn(
-                    "flex items-center gap-2 px-2 py-1.5 rounded-lg w-full text-left transition-colors",
+                    "flex items-center gap-2 px-2.5 py-2 rounded-full w-full text-left transition-colors",
                     active
-                      ? "bg-[#3ab3e8]/10 text-[#1a3a6e]"
-                      : "text-[#4A5A6D] hover:bg-gray-50 hover:text-[#1a3a6e]"
+                      ? "bg-elezaby-sand text-elezaby-navy"
+                      : "text-elezaby-taupe hover:bg-ivory hover:text-elezaby-navy"
                   )}
                 >
-                  <div className="flex items-center">
+                  <div className="flex items-center gap-0.5">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
                         className={cn(
                           "w-3.5 h-3.5",
                           i < rating
-                            ? "fill-amber-400 text-amber-400"
-                            : "text-gray-200"
+                            ? "fill-elezaby-gold text-elezaby-gold"
+                            : "text-elezaby-sand fill-elezaby-sand"
                         )}
                       />
                     ))}
@@ -190,49 +181,119 @@ export default function FilterSidebar({
 
         {/* Availability */}
         <FilterGroup title="Availability">
-          <div className="space-y-2">
-            <label className="flex items-center gap-2 cursor-pointer text-[#4A5A6D] hover:text-[#1a3a6e]">
-              <input
-                type="checkbox"
-                checked={filters.inStockOnly}
-                onChange={(e) =>
-                  onChange({ ...filters, inStockOnly: e.target.checked })
-                }
-                className="accent-[#3ab3e8] w-3.5 h-3.5"
-              />
-              In stock only
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer text-[#4A5A6D] hover:text-[#1a3a6e]">
-              <input
-                type="checkbox"
-                checked={filters.onSaleOnly}
-                onChange={(e) =>
-                  onChange({ ...filters, onSaleOnly: e.target.checked })
-                }
-                className="accent-[#3ab3e8] w-3.5 h-3.5"
-              />
-              On sale
-            </label>
+          <div className="space-y-2.5">
+            <PremiumCheckbox
+              checked={filters.inStockOnly}
+              onChange={() =>
+                onChange({ ...filters, inStockOnly: !filters.inStockOnly })
+              }
+              label="In stock only"
+            />
+            <PremiumCheckbox
+              checked={filters.onSaleOnly}
+              onChange={() =>
+                onChange({ ...filters, onSaleOnly: !filters.onSaleOnly })
+              }
+              label="On sale"
+            />
           </div>
         </FilterGroup>
       </div>
+
+      <style>{`
+        .elezaby-slider {
+          appearance: none;
+          height: 2px;
+          background: #F2EADC;
+          border-radius: 9999px;
+          outline: none;
+        }
+        .elezaby-slider::-webkit-slider-thumb {
+          appearance: none;
+          width: 18px;
+          height: 18px;
+          background: #C9A661;
+          border: 2px solid #FAF6EF;
+          border-radius: 9999px;
+          box-shadow: 0 0 0 1px #C9A661;
+          cursor: pointer;
+          transition: transform .15s ease;
+        }
+        .elezaby-slider::-webkit-slider-thumb:hover {
+          transform: scale(1.1);
+        }
+        .elezaby-slider::-moz-range-thumb {
+          width: 18px;
+          height: 18px;
+          background: #C9A661;
+          border: 2px solid #FAF6EF;
+          border-radius: 9999px;
+          box-shadow: 0 0 0 1px #C9A661;
+          cursor: pointer;
+        }
+      `}</style>
     </aside>
+  )
+}
+
+function PremiumCheckbox({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean
+  onChange: () => void
+  label: string
+}) {
+  return (
+    <label className="group flex items-center gap-3 cursor-pointer text-elezaby-taupe hover:text-elezaby-navy transition-colors">
+      <span
+        className={cn(
+          "relative w-4 h-4 rounded-[5px] border transition-colors flex items-center justify-center shrink-0",
+          checked
+            ? "bg-elezaby-navy border-elezaby-navy"
+            : "bg-white border-elezaby-sand group-hover:border-elezaby-gold"
+        )}
+      >
+        {checked && <Check className="w-3 h-3 text-ivory stroke-[3]" />}
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={onChange}
+          className="absolute inset-0 opacity-0 cursor-pointer"
+        />
+      </span>
+      <span className="text-sm">{label}</span>
+    </label>
   )
 }
 
 function FilterGroup({
   title,
   children,
+  defaultOpen = false,
 }: {
   title: string
   children: React.ReactNode
+  defaultOpen?: boolean
 }) {
+  const [open, setOpen] = useState(defaultOpen)
   return (
-    <div>
-      <p className="font-semibold text-[#0F1C2E] mb-2.5 text-xs uppercase tracking-wider">
-        {title}
-      </p>
-      {children}
+    <div className="py-5 first:pt-5 last:pb-0">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex items-center justify-between w-full text-left"
+      >
+        <span className="eyebrow text-elezaby-gold">{title}</span>
+        <ChevronDown
+          className={cn(
+            "w-3.5 h-3.5 text-elezaby-taupe transition-transform",
+            open && "rotate-180"
+          )}
+        />
+      </button>
+      {open && <div className="mt-4">{children}</div>}
     </div>
   )
 }

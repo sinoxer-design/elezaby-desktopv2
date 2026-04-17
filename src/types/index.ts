@@ -26,6 +26,7 @@ export interface Product {
   rating: number
   reviewCount: number
   description?: string
+  specs?: Record<string, string>
 }
 
 export interface CartItem extends Product {
@@ -64,9 +65,15 @@ export interface BrandInfo {
   name: string
 }
 
+export interface SubcategoryInfo {
+  slug: string
+  name: string
+}
+
 export interface CategoryInfo {
   slug: Category
   name: string
   icon: string // lucide icon name
   description?: string
+  subcategories?: SubcategoryInfo[]
 }

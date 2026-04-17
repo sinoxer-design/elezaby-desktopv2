@@ -5,18 +5,19 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
-  "inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 transition-colors",
+  "inline-flex items-center justify-center rounded-full border px-2.5 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 transition-colors",
   {
     variants: {
       variant: {
-        default: "border-transparent bg-[#1a3a6e] text-white",
-        cyan: "border-transparent bg-[#3ab3e8] text-white",
-        soft: "border-transparent bg-[#3ab3e8]/10 text-[#1a3a6e]",
-        outline: "border-gray-200 text-[#1a3a6e] bg-white",
+        default: "border-transparent bg-elezaby-navy text-ivory",
+        cyan: "border-transparent bg-elezaby-cyan text-white",
+        gold: "border-transparent bg-elezaby-gold text-elezaby-navy",
+        soft: "border-transparent bg-gold-100 text-elezaby-navy",
+        outline: "border-elezaby-sand text-elezaby-navy bg-white",
         discount: "border-transparent badge-discount text-white",
-        success: "border-transparent bg-green-100 text-green-700",
-        warning: "border-transparent bg-amber-100 text-amber-700",
-        info: "border-transparent bg-blue-100 text-blue-700",
+        success: "border-transparent bg-green-50 text-green-700",
+        warning: "border-transparent bg-amber-50 text-amber-800",
+        info: "border-transparent bg-elezaby-cyan/10 text-elezaby-navy",
       },
     },
     defaultVariants: {

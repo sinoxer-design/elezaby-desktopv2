@@ -30,22 +30,25 @@ export default function DailyDealsGrid() {
 
   return (
     <section>
-      <div className="flex items-end justify-between mb-6">
+      <div className="flex items-end justify-between mb-8">
         <div>
-          <div className="flex items-center gap-3 mb-1">
-            <h2 className="section-title text-2xl">Daily Deals</h2>
-            <div className="flex items-center gap-1.5 bg-red-50 text-red-600 text-xs font-semibold px-3 py-1 rounded-full">
-              <Clock className="w-3.5 h-3.5" />
-              Ends in {formatTime(remaining)}
+          <span className="eyebrow text-elezaby-gold mb-2 block">Today Only</span>
+          <div className="flex items-center gap-3">
+            <h2 className="font-heading text-3xl lg:text-4xl font-semibold text-elezaby-navy tracking-tight">
+              Daily <span className="font-serif italic font-medium text-elezaby-gold">Deals</span>
+            </h2>
+            <div className="flex items-center gap-1.5 bg-elezaby-navy text-ivory text-xs font-semibold px-3 py-1.5 rounded-full">
+              <Clock className="w-3.5 h-3.5 text-gold-200" />
+              {formatTime(remaining)}
             </div>
           </div>
-          <p className="text-sm text-[#4A5A6D]">
+          <p className="text-sm text-elezaby-taupe mt-2">
             Limited-time discounts refreshed every 24 hours.
           </p>
         </div>
         <Link
           to="/deals"
-          className="flex items-center gap-1 text-sm font-semibold text-[#3ab3e8] hover:text-[#1a3a6e]"
+          className="gold-underline flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-elezaby-navy"
         >
           See all <ArrowRight className="w-3.5 h-3.5" />
         </Link>

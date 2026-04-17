@@ -159,11 +159,11 @@ export default function ProductInfoTabs({ product }: ProductInfoTabsProps) {
   ]
 
   return (
-    <div className="mt-6 bg-white rounded-2xl border border-gray-100 overflow-hidden">
+    <div className="mt-8 bg-white rounded-2xl border border-elezaby-sand overflow-hidden shadow-card">
       <div
         role="tablist"
         aria-label="Product information"
-        className="flex border-b border-gray-100"
+        className="flex border-b border-elezaby-sand bg-ivory/40"
       >
         {tabs.map(({ key, label, Icon }) => {
           const active = tab === key
@@ -175,10 +175,10 @@ export default function ProductInfoTabs({ product }: ProductInfoTabsProps) {
               aria-selected={active}
               onClick={() => setTab(key)}
               className={cn(
-                "flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 transition-colors",
+                "flex-1 flex items-center justify-center gap-2 px-4 py-4 text-sm font-semibold border-b-2 transition-colors",
                 active
-                  ? "text-[#1a3a6e] border-[#3ab3e8] bg-[#3ab3e8]/5"
-                  : "text-[#4A5A6D] border-transparent hover:text-[#1a3a6e]"
+                  ? "text-elezaby-navy border-elezaby-gold bg-white"
+                  : "text-elezaby-taupe border-transparent hover:text-elezaby-navy hover:bg-white/40"
               )}
             >
               <Icon className="w-4 h-4" />
@@ -188,19 +188,19 @@ export default function ProductInfoTabs({ product }: ProductInfoTabsProps) {
         })}
       </div>
 
-      <div className="p-5 text-sm text-[#4A5A6D] leading-relaxed">
+      <div className="p-6 text-sm text-elezaby-taupe leading-relaxed">
         {tab === "description" && (
-          <p>{content.description}</p>
+          <p className="text-elezaby-charcoal/80">{content.description}</p>
         )}
 
         {tab === "usage" && (
-          <ol className="space-y-3 list-none">
+          <ol className="space-y-4 list-none">
             {content.usage.map((step, i) => (
               <li key={i} className="flex gap-3">
-                <span className="shrink-0 w-6 h-6 rounded-full bg-[#3ab3e8]/10 text-[#1a3a6e] text-xs font-bold flex items-center justify-center">
+                <span className="shrink-0 w-7 h-7 rounded-full bg-gold-100 text-elezaby-navy text-xs font-bold font-heading flex items-center justify-center border border-gold-200">
                   {i + 1}
                 </span>
-                <span className="pt-0.5">{step}</span>
+                <span className="pt-1 text-elezaby-charcoal/80">{step}</span>
               </li>
             ))}
           </ol>
@@ -208,20 +208,18 @@ export default function ProductInfoTabs({ product }: ProductInfoTabsProps) {
 
         {tab === "ingredients" && (
           <div>
-            <p className="text-xs font-semibold text-[#0F1C2E] mb-3 uppercase tracking-wider">
-              Active & key ingredients
-            </p>
+            <p className="eyebrow text-elezaby-gold mb-4">Active & key ingredients</p>
             <ul className="flex flex-wrap gap-2">
               {content.ingredients.map((ing) => (
                 <li
                   key={ing}
-                  className="px-3 py-1.5 rounded-full bg-[#EAF2F8] text-[#1a3a6e] text-xs font-medium"
+                  className="px-3.5 py-1.5 rounded-full bg-elezaby-sand text-elezaby-navy text-xs font-medium border border-elezaby-sand"
                 >
                   {ing}
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] text-gray-400 mt-4">
+            <p className="text-[11px] text-elezaby-taupe/80 mt-5 italic">
               Full ingredient list and allergen information available on the
               original packaging. Consult a pharmacist if you have known
               sensitivities.

@@ -6,9 +6,9 @@
 
 @layer base {
   :root {
-    /* Elezaby Brand Colors — exact values from v1 */
-    --elezaby-primary: 216 62% 27%; /* #1a3a6e - Dark Navy Blue */
-    --elezaby-accent: 197 78% 57%; /* #3ab3e8 - Light Blue */
+    /* Elezaby brand palette (original, restored) */
+    --elezaby-primary: 216 62% 27%; /* #1a3a6e navy */
+    --elezaby-accent: 197 78% 57%; /* #3ab3e8 cyan */
     --elezaby-primary-light: 216 62% 35%;
     --elezaby-accent-light: 197 78% 65%;
 
@@ -18,13 +18,13 @@
     --card-foreground: 216 62% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 216 62% 15%;
-    --primary: 216 62% 27%; /* navy */
+    --primary: 216 62% 27%;
     --primary-foreground: 0 0% 100%;
     --secondary: 197 78% 95%;
     --secondary-foreground: 216 62% 27%;
     --muted: 210 20% 94%;
     --muted-foreground: 216 30% 40%;
-    --accent: 197 78% 57%; /* cyan */
+    --accent: 197 78% 57%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -41,6 +41,13 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--sticky-header-offset, 120px);
+  }
+  html.snap-hero {
+    scroll-snap-type: y proximity;
+  }
+  html.header-hidden {
+    --sticky-header-offset: 0px;
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -151,29 +158,75 @@ img {
 }
 
 /* =========================================================
-   Brand color shortcuts (also available via tailwind 'elezaby-*')
+   Brand color shortcuts — Elezaby navy / cyan (restored)
    ========================================================= */
-.bg-elezaby-navy    { background-color: #1a3a6e; }
-.bg-elezaby-cyan    { background-color: #3ab3e8; }
-.text-elezaby-navy  { color: #1a3a6e; }
-.text-elezaby-cyan  { color: #3ab3e8; }
+.bg-elezaby-navy     { background-color: #1a3a6e; }
+.bg-elezaby-cyan     { background-color: #3ab3e8; }
+.bg-elezaby-gold     { background-color: #3ab3e8; }
+.bg-elezaby-ivory    { background-color: #F6F8FA; }
+.bg-elezaby-sand     { background-color: #EAF2F8; }
+.text-elezaby-navy   { color: #1a3a6e; }
+.text-elezaby-cyan   { color: #3ab3e8; }
+.text-elezaby-gold   { color: #3ab3e8; }
+.text-elezaby-taupe  { color: #4A5A6D; }
 .border-elezaby-navy { border-color: #1a3a6e; }
 .border-elezaby-cyan { border-color: #3ab3e8; }
+.border-elezaby-gold { border-color: #3ab3e8; }
+.border-elezaby-sand { border-color: #EAF2F8; }
 
 /* =========================================================
-   Gradients from v1 (preserved)
+   Gradients — brand
    ========================================================= */
 .badge-discount {
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
 }
 .badge-promo {
   background: linear-gradient(135deg, #3ab3e8 0%, #1a3a6e 100%);
+  color: #FFFFFF;
 }
 .gradient-text {
   background: linear-gradient(135deg, #3ab3e8 0%, #1a3a6e 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+.gold-underline {
+  background-image: linear-gradient(#3ab3e8, #3ab3e8);
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+.gold-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* =========================================================
+   Section labels / decorative helpers (brand-toned)
+   ========================================================= */
+.ornament-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #3ab3e8;
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(58,179,232,0.6), transparent);
+}
+
+.pattern-arabesque {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(58,179,232,0.15) 1px, transparent 0);
+  background-size: 24px 24px;
 }
 
 /* =========================================================
@@ -189,19 +242,39 @@ img {
    Hover lift (used by cards)
    ========================================================= */
 .hover-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 .hover-lift:hover {
   transform: translateY(-3px);
 }
 
 /* =========================================================
-   Section heading
+   Neutralize leftover decorative italics — prices/text stay
+   bold and readable in Inter instead of italic-serif.
+   ========================================================= */
+.font-serif.italic,
+.font-serif {
+  font-style: normal !important;
+}
+.font-serif.italic {
+  font-weight: 700;
+}
+
+/* =========================================================
+   Section heading + eyebrow
    ========================================================= */
 .section-title {
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   color: #0F1C2E;
+}
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #3ab3e8;
 }
 
 /* Hide scrollbars on horizontal-only tab strips */

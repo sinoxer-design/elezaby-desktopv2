@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react"
 import { useParams, useLocation, Link } from "react-router-dom"
-import { ChevronRight } from "lucide-react"
+import { ChevronRight, X } from "lucide-react"
 import { products } from "@/data/products"
 import { categories, brands } from "@/data/categories"
 import ProductGrid from "@/features/product-card/ProductGrid"
 import FilterSidebar, { defaultFilters, type ListingFilters } from "@/pages/listing/FilterSidebar"
 import SortBar, { type SortKey } from "@/pages/listing/SortBar"
 import { Button } from "@/components/ui/button"
+import { cn, formatPrice } from "@/lib/utils"
 import type { Category, Product } from "@/types"
 
 const PAGE_SIZE = 12
@@ -59,19 +60,24 @@ export default function ListingPage() {
   const params = useParams<{ slug?: string }>()
   const location = useLocation()
 
-  // Derive page title, initial filters, initial product set
-  const { title, base, initialFilters } = useMemo(() => {
+  // Derive page title, eyebrow, dek, initial filters, initial product set
+  const { title, eyebrow, dek, base, initialFilters, isCategoryPage } = useMemo(() => {
     if (location.pathname.startsWith("/deals")) {
       return {
         title: "Deals & Savings",
+        eyebrow: "Limited time",
+        dek: "Curated savings on the season's most loved formulations.",
         base: products.filter((p) => (p.discount ?? 0) >= 15),
         initialFilters: { ...defaultFilters, onSaleOnly: true },
+        isCategoryPage: true,
       }
     }
     if (location.pathname.startsWith("/brands") && params.slug) {
       const brand = brands.find((b) => b.slug === params.slug)
       return {
         title: brand ? brand.name : "Brands",
+        eyebrow: "Maison",
+        dek: "A heritage selection from a brand we love.",
         base: products.filter(
           (p) => p.brand.toLowerCase() === (brand?.name ?? "").toLowerCase()
         ),
@@ -79,26 +85,40 @@ export default function ListingPage() {
           ...defaultFilters,
           brands: brand ? [brand.name] : [],
         },
+        isCategoryPage: true,
       }
     }
     if (location.pathname.startsWith("/brands")) {
-      return { title: "All Brands", base: products, initialFilters: defaultFilters }
+      return {
+        title: "All Brands",
+        eyebrow: "Our atelier",
+        dek: "From storied apothecaries to modern wellness houses.",
+        base: products,
+        initialFilters: defaultFilters,
+        isCategoryPage: false,
+      }
     }
     if (params.slug) {
       const cat = categories.find((c) => c.slug === params.slug)
       return {
         title: cat ? cat.name : "Categories",
+        eyebrow: "Edit",
+        dek: "Hand-picked essentials for everyday rituals.",
         base: products.filter((p) => p.category === (params.slug as Category)),
         initialFilters: {
           ...defaultFilters,
           categories: cat ? [cat.slug] : [],
         },
+        isCategoryPage: true,
       }
     }
     return {
       title: "All Products",
+      eyebrow: "The catalogue",
+      dek: "Every formulation, tincture and remedy under one roof.",
       base: products,
       initialFilters: defaultFilters,
+      isCategoryPage: false,
     }
   }, [location.pathname, params.slug])
 
@@ -130,105 +150,202 @@ export default function ListingPage() {
     clampedPage * PAGE_SIZE
   )
 
+  // Build active filter chips
+  const activeChips: Array<{ key: string; label: string; onClear: () => void }> = []
+  filters.categories.forEach((slug) => {
+    const cat = categories.find((c) => c.slug === slug)
+    activeChips.push({
+      key: `cat-${slug}`,
+      label: cat?.name ?? slug,
+      onClear: () =>
+        setFilters({
+          ...filters,
+          categories: filters.categories.filter((c) => c !== slug),
+        }),
+    })
+  })
+  filters.brands.forEach((name) => {
+    activeChips.push({
+      key: `brand-${name}`,
+      label: name,
+      onClear: () =>
+        setFilters({
+          ...filters,
+          brands: filters.brands.filter((b) => b !== name),
+        }),
+    })
+  })
+  if (filters.priceMax < 2500) {
+    activeChips.push({
+      key: "price",
+      label: `Up to ${formatPrice(filters.priceMax)}`,
+      onClear: () => setFilters({ ...filters, priceMax: 2500 }),
+    })
+  }
+  if (filters.minRating > 0) {
+    activeChips.push({
+      key: "rating",
+      label: `${filters.minRating}★ & up`,
+      onClear: () => setFilters({ ...filters, minRating: 0 }),
+    })
+  }
+  if (filters.inStockOnly) {
+    activeChips.push({
+      key: "instock",
+      label: "In stock only",
+      onClear: () => setFilters({ ...filters, inStockOnly: false }),
+    })
+  }
+  if (filters.onSaleOnly) {
+    activeChips.push({
+      key: "onsale",
+      label: "On sale",
+      onClear: () => setFilters({ ...filters, onSaleOnly: false }),
+    })
+  }
+
   return (
-    <div className="main-container py-8">
-      {/* Breadcrumb */}
-      <nav className="flex items-center gap-1.5 text-xs text-[#4A5A6D] mb-4">
-        <Link to="/" className="hover:text-[#1a3a6e]">Home</Link>
-        <ChevronRight className="w-3 h-3" />
-        <span className="text-[#1a3a6e] font-medium">{title}</span>
-      </nav>
+    <div className="bg-ivory min-h-screen">
+      <div className="main-container py-10 lg:py-14">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-2 text-xs text-elezaby-taupe mb-6">
+          <Link
+            to="/"
+            className="hover:text-elezaby-navy transition-colors uppercase tracking-[0.18em]"
+          >
+            Home
+          </Link>
+          <span className="text-elezaby-gold">·</span>
+          <span className="text-elezaby-navy uppercase tracking-[0.18em] font-semibold">
+            {title}
+          </span>
+        </nav>
 
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="font-heading text-3xl font-bold text-[#0F1C2E]">
-          {title}
-        </h1>
-        <p className="text-sm text-[#4A5A6D] mt-1">
-          {base.length} products in total
-        </p>
-      </div>
+        {/* Editorial header */}
+        <header className="mb-8 max-w-3xl">
+          <h1 className="font-heading text-2xl lg:text-3xl font-semibold text-elezaby-navy tracking-tight leading-tight">
+            {title}
+          </h1>
+          <p className="text-sm text-elezaby-taupe mt-2">
+            {dek}
+          </p>
+        </header>
 
-      <div className="grid grid-cols-12 gap-6">
-        {/* Filters */}
-        <div className="col-span-12 lg:col-span-3">
-          <FilterSidebar
-            filters={filters}
-            onChange={setFilters}
-            onReset={() => setFilters(initialFilters)}
-            activeCount={countActive(filters)}
-          />
-        </div>
-
-        {/* Results */}
-        <div className="col-span-12 lg:col-span-9">
-          <SortBar
-            totalCount={filtered.length}
-            shownCount={pageItems.length}
-            sort={sort}
-            onSortChange={setSort}
-            view={view}
-            onViewChange={setView}
-          />
-
-          {pageItems.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-gray-100 p-16 text-center">
-              <p className="text-[#4A5A6D] mb-4">
-                No products match the current filters.
-              </p>
-              <Button variant="outline" onClick={() => setFilters(initialFilters)}>
-                Reset filters
-              </Button>
-            </div>
-          ) : (
-            <ProductGrid
-              products={pageItems}
-              columns={view === "grid" ? 3 : 2}
-              compact={view === "list"}
+        <div className="grid grid-cols-12 gap-8">
+          {/* Filters */}
+          <div className="col-span-12 lg:col-span-3">
+            <FilterSidebar
+              filters={filters}
+              onChange={setFilters}
+              onReset={() => setFilters(initialFilters)}
+              activeCount={countActive(filters)}
             />
-          )}
+          </div>
 
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 mt-10">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setPage(Math.max(1, clampedPage - 1))}
-                disabled={clampedPage === 1}
-              >
-                Previous
-              </Button>
-              <div className="flex items-center gap-1">
-                {Array.from({ length: totalPages }).map((_, i) => {
-                  const n = i + 1
-                  const active = n === clampedPage
-                  return (
-                    <button
-                      key={n}
-                      type="button"
-                      onClick={() => setPage(n)}
-                      className={
-                        active
-                          ? "w-9 h-9 rounded-lg bg-[#1a3a6e] text-white font-semibold text-sm"
-                          : "w-9 h-9 rounded-lg text-[#4A5A6D] font-medium text-sm hover:bg-gray-100"
-                      }
-                    >
-                      {n}
-                    </button>
-                  )
-                })}
+          {/* Results */}
+          <div className="col-span-12 lg:col-span-9 space-y-6">
+            <SortBar
+              totalCount={filtered.length}
+              shownCount={pageItems.length}
+              sort={sort}
+              onSortChange={setSort}
+              view={view}
+              onViewChange={setView}
+            />
+
+            {activeChips.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="eyebrow text-elezaby-gold mr-1">
+                  Active filters
+                </span>
+                {activeChips.map((chip) => (
+                  <button
+                    key={chip.key}
+                    type="button"
+                    onClick={chip.onClear}
+                    className="group inline-flex items-center gap-2 bg-elezaby-sand text-elezaby-navy text-xs font-medium pl-3 pr-2 py-1.5 rounded-full border border-transparent hover:border-elezaby-gold transition-colors"
+                  >
+                    {chip.label}
+                    <X className="w-3 h-3 text-elezaby-taupe group-hover:text-elezaby-gold transition-colors" />
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setFilters(initialFilters)}
+                  className="text-xs font-semibold text-elezaby-navy gold-underline ms-2"
+                >
+                  Clear all
+                </button>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setPage(Math.min(totalPages, clampedPage + 1))}
-                disabled={clampedPage === totalPages}
-              >
-                Next
-              </Button>
-            </div>
-          )}
+            )}
+
+            {pageItems.length === 0 ? (
+              <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card p-16 text-center">
+                <span className="ornament-divider mb-5">Nothing found</span>
+                <h2 className="font-heading text-2xl text-elezaby-navy font-semibold mb-2">
+                  No products match your edit
+                </h2>
+                <p className="font-serif italic text-elezaby-taupe mb-6">
+                  Try adjusting the filters to discover something new.
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={() => setFilters(initialFilters)}
+                >
+                  Reset filters
+                </Button>
+              </div>
+            ) : (
+              <ProductGrid
+                products={pageItems}
+                columns={view === "grid" ? 3 : 2}
+                compact={view === "list"}
+              />
+            )}
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-center gap-2 mt-12 pt-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPage(Math.max(1, clampedPage - 1))}
+                  disabled={clampedPage === 1}
+                >
+                  Previous
+                </Button>
+                <div className="flex items-center gap-1.5 mx-2">
+                  {Array.from({ length: totalPages }).map((_, i) => {
+                    const n = i + 1
+                    const active = n === clampedPage
+                    return (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => setPage(n)}
+                        className={cn(
+                          "w-10 h-10 rounded-full font-medium text-sm transition-colors",
+                          active
+                            ? "bg-elezaby-navy text-ivory shadow-card"
+                            : "text-elezaby-taupe hover:text-elezaby-navy hover:bg-elezaby-sand"
+                        )}
+                      >
+                        {n}
+                      </button>
+                    )
+                  })}
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPage(Math.min(totalPages, clampedPage + 1))}
+                  disabled={clampedPage === totalPages}
+                >
+                  Next
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

@@ -44,10 +44,10 @@ const INTERESTS = [
 ] as const
 
 const BENEFITS = [
-  { Icon: Truck, label: "Free delivery over 300 EGP" },
-  { Icon: ShieldCheck, label: "100% authentic medicines" },
+  { Icon: Truck, label: "Complimentary delivery over 300 EGP" },
+  { Icon: ShieldCheck, label: "Authentic medicines, every time" },
   { Icon: Bell, label: "Refill & price-drop alerts" },
-  { Icon: Gift, label: "App-exclusive rewards" },
+  { Icon: Gift, label: "Exclusive members-only rewards" },
 ]
 
 export default function AuthPage() {
@@ -79,7 +79,6 @@ export default function AuthPage() {
   const currentIndex = stepsForMode.indexOf(step)
 
   useEffect(() => {
-    // If user lands on /auth with ?mode=signin, start signed-in flow
     if (params.get("mode") === "signin") setMode("signin")
   }, [params])
 
@@ -113,7 +112,6 @@ export default function AuthPage() {
     if (step === "welcome") setStep("credentials")
     else if (step === "credentials") {
       if (mode === "signin") {
-        // mock sign-in: pre-fill with stored seed
         signIn({
           firstName: firstName || "John",
           lastName: lastName || "Doe",
@@ -136,16 +134,16 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-5 bg-[#F6F8FA]">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-5 bg-ivory">
       {/* Left brand panel */}
-      <aside className="hidden lg:flex lg:col-span-2 relative overflow-hidden bg-gradient-to-br from-[#1a3a6e] via-[#24477f] to-[#3ab3e8] text-white">
+      <aside className="hidden lg:flex lg:col-span-2 relative overflow-hidden bg-elezaby-navy text-ivory">
         <div
           aria-hidden
-          className="absolute -top-32 -left-32 w-96 h-96 bg-[#3ab3e8] rounded-full blur-3xl opacity-30"
+          className="absolute inset-0 pattern-arabesque opacity-30"
         />
         <div
           aria-hidden
-          className="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-white rounded-full blur-3xl opacity-10"
+          className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-elezaby-gold/10 blur-3xl"
         />
 
         <div className="relative z-10 flex flex-col justify-between p-12 w-full">
@@ -158,24 +156,27 @@ export default function AuthPage() {
           </Link>
 
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-[#a5e3fb] mb-4">
-              Since 1975
-            </p>
-            <h1 className="font-heading text-5xl font-bold leading-tight mb-4">
-              Welcome to
+            <span className="ornament-divider mb-5">Maison de santé</span>
+            <h1 className="font-heading text-5xl xl:text-6xl font-semibold leading-[1.05] mb-5 tracking-tight">
+              The art of
               <br />
-              <span className="text-[#a5e3fb]">your health partner</span>
+              <span className="italic font-serif text-elezaby-gold">
+                feeling well
+              </span>
             </h1>
-            <p className="text-base text-white/80 max-w-md leading-relaxed">
-              Join thousands of customers across Egypt who trust Elezaby for
-              authentic medicines, wellness essentials, and pharmacist advice.
+            <p className="font-serif italic text-xl text-ivory/80 max-w-md leading-relaxed">
+              Your health partner since 1975.
+            </p>
+            <p className="text-sm text-ivory/70 max-w-md leading-relaxed mt-4">
+              Join a community across Egypt who trust Elezaby for authentic
+              remedies, considered wellness, and pharmacist counsel.
             </p>
 
             <ul className="mt-10 space-y-4">
               {BENEFITS.map(({ Icon, label }) => (
                 <li key={label} className="flex items-center gap-3 text-sm">
-                  <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
-                    <Icon className="w-4 h-4 text-[#a5e3fb]" />
+                  <span className="w-9 h-9 rounded-full bg-ivory/10 border border-ivory/15 flex items-center justify-center">
+                    <Icon className="w-4 h-4 text-elezaby-gold" />
                   </span>
                   {label}
                 </li>
@@ -183,14 +184,14 @@ export default function AuthPage() {
             </ul>
           </div>
 
-          <p className="text-xs text-white/60">
-            © 2026 Elezaby Pharmacy · Licensed pharmacy since 1975
+          <p className="text-xs text-ivory/50 uppercase tracking-[0.2em]">
+            © 2026 Elezaby · Licensed since 1975
           </p>
         </div>
       </aside>
 
       {/* Right form panel */}
-      <main className="lg:col-span-3 flex flex-col min-h-screen">
+      <main className="lg:col-span-3 flex flex-col min-h-screen bg-ivory">
         {/* Mini topbar */}
         <div className="flex items-center justify-between p-6 lg:p-8">
           <Link
@@ -208,7 +209,7 @@ export default function AuthPage() {
             <button
               type="button"
               onClick={back}
-              className="flex items-center gap-1.5 text-sm text-[#4A5A6D] hover:text-[#1a3a6e] font-medium"
+              className="flex items-center gap-1.5 text-sm text-elezaby-taupe hover:text-elezaby-navy font-medium transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back
@@ -219,7 +220,7 @@ export default function AuthPage() {
 
           <Link
             to="/"
-            className="text-sm text-[#4A5A6D] hover:text-[#1a3a6e] font-medium"
+            className="text-sm text-elezaby-taupe hover:text-elezaby-navy font-medium gold-underline"
           >
             Continue as guest
           </Link>
@@ -229,7 +230,7 @@ export default function AuthPage() {
           <div className="w-full max-w-md">
             {/* Progress dots */}
             {step !== "welcome" && step !== "success" && (
-              <div className="flex items-center gap-2 mb-8">
+              <div className="flex items-center gap-2 mb-10">
                 {stepsForMode.slice(1, -1).map((s, i) => {
                   const thisIndex = i + 1
                   const done = thisIndex < currentIndex
@@ -239,9 +240,9 @@ export default function AuthPage() {
                       <div
                         className={cn(
                           "h-1 rounded-full transition-colors",
-                          done && "bg-[#3ab3e8]",
-                          active && "bg-[#1a3a6e]",
-                          !done && !active && "bg-gray-200"
+                          done && "bg-elezaby-gold",
+                          active && "bg-elezaby-navy",
+                          !done && !active && "bg-elezaby-sand"
                         )}
                       />
                     </div>
@@ -253,22 +254,20 @@ export default function AuthPage() {
             {/* STEP: Welcome */}
             {step === "welcome" && (
               <div className="text-center">
-                <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] bg-[#3ab3e8]/10 text-[#3ab3e8] px-3 py-1 rounded-full mb-5">
-                  <Sparkles className="w-3 h-3" />
-                  Free to join · 60-second signup
-                </div>
-                <h2 className="font-heading text-3xl font-bold text-[#0F1C2E] mb-2">
-                  Get started in 60 seconds
+                <span className="ornament-divider mb-5">
+                  Free · 60-second signup
+                </span>
+                <h2 className="font-heading text-4xl font-semibold text-elezaby-navy mb-3 tracking-tight">
+                  Begin your edit
                 </h2>
-                <p className="text-sm text-[#4A5A6D] mb-8">
-                  Create an account or sign in to track orders, save
-                  prescriptions, and unlock exclusive offers.
+                <p className="font-serif italic text-lg text-elezaby-taupe mb-8">
+                  Track orders, save prescriptions, unlock private offers.
                 </p>
 
                 <div className="space-y-3">
                   <Button
                     size="xl"
-                    className="w-full"
+                    className="w-full bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory"
                     onClick={() => {
                       setMode("signup")
                       setStep("credentials")
@@ -291,15 +290,17 @@ export default function AuthPage() {
                 </div>
 
                 <div className="flex items-center gap-3 my-7">
-                  <div className="flex-1 h-px bg-gray-200" />
-                  <span className="text-xs text-gray-400 uppercase">or</span>
-                  <div className="flex-1 h-px bg-gray-200" />
+                  <div className="flex-1 h-px bg-elezaby-sand" />
+                  <span className="text-[10px] text-elezaby-gold uppercase tracking-[0.28em] font-semibold">
+                    or
+                  </span>
+                  <div className="flex-1 h-px bg-elezaby-sand" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
-                    className="flex items-center justify-center gap-2 h-11 rounded-xl border border-gray-200 hover:border-[#3ab3e8] text-sm font-semibold text-[#1a3a6e]"
+                    className="flex items-center justify-center gap-2 h-11 rounded-full border border-elezaby-sand bg-white hover:border-elezaby-gold text-sm font-semibold text-elezaby-navy transition-colors"
                   >
                     <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden>
                       <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -311,11 +312,11 @@ export default function AuthPage() {
                   </button>
                   <button
                     type="button"
-                    className="flex items-center justify-center gap-2 h-11 rounded-xl border border-gray-200 hover:border-[#3ab3e8] text-sm font-semibold text-[#1a3a6e]"
+                    className="flex items-center justify-center gap-2 h-11 rounded-full border border-elezaby-sand bg-white hover:border-elezaby-gold text-sm font-semibold text-elezaby-navy transition-colors"
                   >
                     <svg
                       viewBox="0 0 24 24"
-                      className="w-4 h-4 fill-[#0F1C2E]"
+                      className="w-4 h-4 fill-elezaby-navy"
                       aria-hidden
                     >
                       <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.52-3.23 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
@@ -324,13 +325,13 @@ export default function AuthPage() {
                   </button>
                 </div>
 
-                <p className="text-xs text-[#4A5A6D] mt-8">
+                <p className="text-xs text-elezaby-taupe mt-8 font-serif italic">
                   By continuing, you agree to our{" "}
-                  <a href="#" className="text-[#3ab3e8] hover:underline">
+                  <a href="#" className="text-elezaby-navy gold-underline">
                     Terms
                   </a>{" "}
                   and{" "}
-                  <a href="#" className="text-[#3ab3e8] hover:underline">
+                  <a href="#" className="text-elezaby-navy gold-underline">
                     Privacy Policy
                   </a>
                   .
@@ -341,12 +342,15 @@ export default function AuthPage() {
             {/* STEP: Credentials */}
             {step === "credentials" && (
               <div>
-                <h2 className="font-heading text-3xl font-bold text-[#0F1C2E] mb-2">
+                <span className="eyebrow text-elezaby-gold mb-3 block">
+                  {mode === "signup" ? "New here" : "Welcome"}
+                </span>
+                <h2 className="font-heading text-4xl font-semibold text-elezaby-navy mb-2 tracking-tight">
                   {mode === "signup"
                     ? "Create your account"
                     : "Welcome back"}
                 </h2>
-                <p className="text-sm text-[#4A5A6D] mb-8">
+                <p className="font-serif italic text-lg text-elezaby-taupe mb-8">
                   {mode === "signup"
                     ? "Tell us your name and set a password."
                     : "Sign in to access your orders and prescriptions."}
@@ -360,7 +364,7 @@ export default function AuthPage() {
                           value={firstName}
                           onChange={(e) => setFirstName(e.target.value)}
                           placeholder="John"
-                          className="pl-10"
+                          className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
                         />
                       </FormField>
                       <FormField label="Last name">
@@ -368,6 +372,7 @@ export default function AuthPage() {
                           value={lastName}
                           onChange={(e) => setLastName(e.target.value)}
                           placeholder="Doe"
+                          className="bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
                         />
                       </FormField>
                     </div>
@@ -379,7 +384,7 @@ export default function AuthPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="pl-10"
+                      className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
                     />
                   </FormField>
 
@@ -389,14 +394,14 @@ export default function AuthPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="At least 6 characters"
-                      className="pl-10"
+                      className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
                     />
                   </FormField>
 
                   {mode === "signin" && (
                     <a
                       href="#"
-                      className="block text-right text-xs font-semibold text-[#3ab3e8] hover:text-[#1a3a6e]"
+                      className="block text-right text-xs font-semibold text-elezaby-navy gold-underline w-fit ms-auto"
                     >
                       Forgot password?
                     </a>
@@ -404,7 +409,7 @@ export default function AuthPage() {
 
                   <Button
                     size="xl"
-                    className="w-full"
+                    className="w-full bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory"
                     disabled={!canContinueCredentials}
                     onClick={next}
                   >
@@ -412,14 +417,14 @@ export default function AuthPage() {
                     <ArrowRight className="w-4 h-4" />
                   </Button>
 
-                  <p className="text-sm text-[#4A5A6D] text-center pt-2">
+                  <p className="text-sm text-elezaby-taupe text-center pt-2">
                     {mode === "signup" ? (
                       <>
                         Already have an account?{" "}
                         <button
                           type="button"
                           onClick={() => setMode("signin")}
-                          className="text-[#3ab3e8] font-semibold hover:underline"
+                          className="text-elezaby-navy font-semibold gold-underline"
                         >
                           Sign in
                         </button>
@@ -430,7 +435,7 @@ export default function AuthPage() {
                         <button
                           type="button"
                           onClick={() => setMode("signup")}
-                          className="text-[#3ab3e8] font-semibold hover:underline"
+                          className="text-elezaby-navy font-semibold gold-underline"
                         >
                           Create an account
                         </button>
@@ -444,11 +449,14 @@ export default function AuthPage() {
             {/* STEP: Profile (sign-up only) */}
             {step === "profile" && (
               <div>
-                <h2 className="font-heading text-3xl font-bold text-[#0F1C2E] mb-2">
+                <span className="eyebrow text-elezaby-gold mb-3 block">
+                  About you
+                </span>
+                <h2 className="font-heading text-4xl font-semibold text-elezaby-navy mb-2 tracking-tight">
                   A bit about you
                 </h2>
-                <p className="text-sm text-[#4A5A6D] mb-8">
-                  Helps us personalize your recommendations. You can skip this.
+                <p className="font-serif italic text-lg text-elezaby-taupe mb-8">
+                  Helps us personalize. You can skip this step.
                 </p>
 
                 <div className="space-y-4">
@@ -458,7 +466,7 @@ export default function AuthPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="01xxxxxxxxx"
-                      className="pl-10"
+                      className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
                     />
                   </FormField>
 
@@ -467,11 +475,12 @@ export default function AuthPage() {
                       type="date"
                       value={dob}
                       onChange={(e) => setDob(e.target.value)}
+                      className="bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
                     />
                   </FormField>
 
                   <div>
-                    <span className="block text-xs font-semibold text-[#0F1C2E] mb-2 uppercase tracking-wider">
+                    <span className="eyebrow text-elezaby-gold mb-2.5 block">
                       Gender
                     </span>
                     <div className="grid grid-cols-3 gap-2">
@@ -481,10 +490,10 @@ export default function AuthPage() {
                           type="button"
                           onClick={() => setGender(g)}
                           className={cn(
-                            "h-11 rounded-xl border-2 text-sm font-semibold transition-colors",
+                            "h-11 rounded-full border-2 text-sm font-semibold transition-colors",
                             gender === g
-                              ? "border-[#3ab3e8] bg-[#3ab3e8]/10 text-[#1a3a6e]"
-                              : "border-gray-200 text-[#4A5A6D] hover:border-[#3ab3e8]/50"
+                              ? "border-elezaby-gold bg-ivory text-elezaby-navy"
+                              : "border-elezaby-sand text-elezaby-taupe hover:border-elezaby-gold/50"
                           )}
                         >
                           {g}
@@ -502,7 +511,11 @@ export default function AuthPage() {
                     >
                       Skip
                     </Button>
-                    <Button size="xl" onClick={next} className="flex-1">
+                    <Button
+                      size="xl"
+                      onClick={next}
+                      className="flex-1 bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory"
+                    >
                       Continue
                       <ArrowRight className="w-4 h-4" />
                     </Button>
@@ -514,11 +527,14 @@ export default function AuthPage() {
             {/* STEP: Preferences */}
             {step === "preferences" && (
               <div>
-                <h2 className="font-heading text-3xl font-bold text-[#0F1C2E] mb-2">
+                <span className="eyebrow text-elezaby-gold mb-3 block">
+                  Tailor it
+                </span>
+                <h2 className="font-heading text-4xl font-semibold text-elezaby-navy mb-2 tracking-tight">
                   What matters to you?
                 </h2>
-                <p className="text-sm text-[#4A5A6D] mb-6">
-                  Pick a few categories so we can show you the best deals.
+                <p className="font-serif italic text-lg text-elezaby-taupe mb-7">
+                  Pick a few categories so we can curate the best edits.
                 </p>
 
                 <div className="flex flex-wrap gap-2 mb-8">
@@ -530,10 +546,10 @@ export default function AuthPage() {
                         type="button"
                         onClick={() => toggleInterest(key)}
                         className={cn(
-                          "inline-flex items-center gap-2 px-4 py-2.5 rounded-full border-2 text-sm font-semibold transition-colors",
+                          "inline-flex items-center gap-2 px-4 py-2.5 rounded-full border-2 text-sm font-medium transition-colors",
                           active
-                            ? "border-[#3ab3e8] bg-[#3ab3e8]/10 text-[#1a3a6e]"
-                            : "border-gray-200 text-[#4A5A6D] hover:border-[#3ab3e8]/50"
+                            ? "border-elezaby-gold bg-ivory text-elezaby-navy"
+                            : "border-elezaby-sand text-elezaby-taupe hover:border-elezaby-gold/50"
                         )}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -543,10 +559,8 @@ export default function AuthPage() {
                   })}
                 </div>
 
-                <div className="bg-gray-50 rounded-2xl p-5 mb-6 space-y-3">
-                  <p className="text-xs font-semibold text-[#0F1C2E] uppercase tracking-wider">
-                    Notifications
-                  </p>
+                <div className="bg-elezaby-sand rounded-3xl p-6 mb-6 space-y-3">
+                  <p className="eyebrow text-elezaby-gold">Notifications</p>
                   <ToggleRow
                     label="Email updates"
                     description="Order confirmations and monthly offers"
@@ -570,7 +584,11 @@ export default function AuthPage() {
                   >
                     Skip
                   </Button>
-                  <Button size="xl" onClick={next} className="flex-1">
+                  <Button
+                    size="xl"
+                    onClick={next}
+                    className="flex-1 bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory"
+                  >
                     Finish
                     <Check className="w-4 h-4" />
                   </Button>
@@ -581,33 +599,32 @@ export default function AuthPage() {
             {/* STEP: Success */}
             {step === "success" && (
               <div className="text-center">
-                <div className="w-20 h-20 rounded-full bg-green-100 mx-auto flex items-center justify-center mb-6">
-                  <Check className="w-10 h-10 text-green-600" />
+                <div className="w-20 h-20 rounded-full bg-elezaby-gold mx-auto flex items-center justify-center mb-6 shadow-gold">
+                  <Check className="w-10 h-10 text-elezaby-navy" />
                 </div>
-                <h2 className="font-heading text-3xl font-bold text-[#0F1C2E] mb-2">
-                  You're all set{firstName ? `, ${firstName}` : ""}!
+                <span className="ornament-divider mb-4">Welcome</span>
+                <h2 className="font-heading text-4xl font-semibold text-elezaby-navy mb-2 tracking-tight">
+                  You're all set{firstName ? `, ${firstName}` : ""}
                 </h2>
-                <p className="text-sm text-[#4A5A6D] mb-6">
+                <p className="font-serif italic text-lg text-elezaby-taupe mb-7">
                   {mode === "signup"
-                    ? "Your account is ready. Let's find what keeps you healthy."
-                    : "Welcome back. Let's keep you healthy."}
+                    ? "Your account is ready. Let's find what keeps you well."
+                    : "Welcome back. Let's keep you well."}
                 </p>
 
-                <div className="bg-[#EAF2F8] rounded-2xl p-5 mb-8 text-left">
-                  <p className="text-xs font-semibold text-[#3ab3e8] uppercase tracking-wider mb-3">
-                    What's next
-                  </p>
-                  <ul className="space-y-2 text-sm text-[#1a3a6e]">
+                <div className="bg-elezaby-sand rounded-3xl p-6 mb-8 text-left">
+                  <p className="eyebrow text-elezaby-gold mb-3">What's next</p>
+                  <ul className="space-y-2.5 text-sm text-elezaby-navy">
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-green-600 shrink-0" />
-                      Browse today's daily deals
+                      <Check className="w-4 h-4 text-elezaby-gold shrink-0" />
+                      Browse today's daily edits
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-green-600 shrink-0" />
+                      <Check className="w-4 h-4 text-elezaby-gold shrink-0" />
                       Upload a prescription for 1-hour pharmacist review
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-green-600 shrink-0" />
+                      <Check className="w-4 h-4 text-elezaby-gold shrink-0" />
                       Add a default delivery address from your account
                     </li>
                   </ul>
@@ -622,7 +639,11 @@ export default function AuthPage() {
                   >
                     <Link to="/account">Go to account</Link>
                   </Button>
-                  <Button size="xl" asChild className="flex-1">
+                  <Button
+                    size="xl"
+                    asChild
+                    className="flex-1 bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory"
+                  >
                     <Link to="/">
                       Start shopping
                       <ArrowRight className="w-4 h-4" />
@@ -651,12 +672,10 @@ function FormField({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs font-semibold text-[#0F1C2E] mb-1.5 uppercase tracking-wider">
-        {label}
-      </span>
+      <span className="eyebrow text-elezaby-gold mb-2 block">{label}</span>
       <div className="relative">
         {Icon && (
-          <Icon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#4A5A6D] pointer-events-none" />
+          <Icon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-elezaby-gold pointer-events-none" />
         )}
         {children}
       </div>
@@ -678,8 +697,10 @@ function ToggleRow({
   return (
     <div className="flex items-start justify-between">
       <div>
-        <p className="font-semibold text-[#0F1C2E] text-sm">{label}</p>
-        <p className="text-xs text-[#4A5A6D]">{description}</p>
+        <p className="font-heading font-semibold text-elezaby-navy text-sm">
+          {label}
+        </p>
+        <p className="text-xs text-elezaby-taupe mt-0.5">{description}</p>
       </div>
       <button
         type="button"
@@ -688,12 +709,12 @@ function ToggleRow({
         aria-checked={checked}
         className={cn(
           "relative w-11 h-6 rounded-full transition-colors shrink-0 ml-4",
-          checked ? "bg-[#3ab3e8]" : "bg-gray-200"
+          checked ? "bg-elezaby-navy" : "bg-elezaby-sand"
         )}
       >
         <span
           className={cn(
-            "absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform",
+            "absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-ivory shadow-sm transition-transform",
             checked && "translate-x-5"
           )}
         />

@@ -11,7 +11,7 @@ const pills = [
 
 export default function Hero() {
   return (
-    <section className="relative rounded-3xl overflow-hidden h-full bg-[#EAF2F8] border border-gray-100">
+    <section className="relative overflow-hidden h-full bg-elezaby-sand">
       <img
         src="/hero_baby_mom.jpg"
         alt=""
@@ -21,6 +21,7 @@ export default function Hero() {
         decoding="async"
       />
       <div
+        aria-hidden
         className="absolute inset-0"
         style={{
           background:
@@ -28,28 +29,36 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative h-full flex flex-col justify-center px-12 py-10 max-w-[560px]">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3ab3e8] mb-3">
-          Since 1975
-        </p>
-        <h1 className="font-heading text-5xl font-bold text-[#0F1C2E] leading-tight mb-4">
+      <div className="relative h-full flex flex-col justify-center px-12 lg:px-16 py-10 max-w-[640px]">
+        <span className="eyebrow text-elezaby-cyan mb-4">Since 1975</span>
+
+        <h1 className="font-heading text-5xl lg:text-6xl font-bold text-elezaby-charcoal leading-[1.05] tracking-tight mb-5">
           Your health
           <br />
           <span className="gradient-text">partner</span>
         </h1>
-        <p className="text-base text-[#4A5A6D] mb-8 max-w-md">
-          Free delivery over 300 EGP. 24-hour express available across Cairo.
+
+        <p className="text-base lg:text-lg text-elezaby-taupe mb-8 max-w-[52ch] leading-relaxed">
+          Five decades of trusted pharmacy care across Cairo. Free delivery over
+          300 EGP, 24-hour express on request.
         </p>
 
-        <div className="flex items-center gap-3 mb-8">
-          <Button size="lg" asChild>
+        <div className="flex items-center gap-4 mb-10">
+          <Button
+            size="lg"
+            asChild
+            className="bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory rounded-full px-7 py-3 font-medium shadow-card hover:shadow-card-hover"
+          >
             <Link to="/categories">
-              Shop Now <ArrowRight className="w-4 h-4" />
+              Shop Now <ArrowRight className="w-4 h-4 ms-1" />
             </Link>
           </Button>
-          <Button size="lg" variant="outline" asChild>
-            <Link to="/deals">View Deals</Link>
-          </Button>
+          <Link
+            to="/deals"
+            className="gold-underline text-elezaby-navy text-sm font-medium uppercase tracking-[0.2em] py-2"
+          >
+            View Today's Deals
+          </Link>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -57,9 +66,9 @@ export default function Hero() {
             <Link
               key={label}
               to={to}
-              className="inline-flex items-center gap-1.5 bg-white border border-gray-200 text-[#1a3a6e] text-sm font-medium px-4 py-2 rounded-full hover:border-[#3ab3e8] hover:bg-[#3ab3e8]/5 transition-all"
+              className="group inline-flex items-center gap-2 bg-white border border-elezaby-sand text-elezaby-navy text-sm font-medium px-4 py-2 rounded-full hover:border-elezaby-gold hover:bg-gold-50 transition-all"
             >
-              <Icon className="w-3.5 h-3.5 text-[#3ab3e8]" />
+              <Icon className="w-3.5 h-3.5 text-elezaby-gold group-hover:text-elezaby-gold transition-colors" />
               {label}
             </Link>
           ))}

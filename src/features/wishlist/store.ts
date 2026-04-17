@@ -1,9 +1,11 @@
+import { useMemo } from "react"
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
 import type { Product } from "@/types"
+import { findProduct } from "@/data/products"
 
 interface WishlistState {
-  items: Product[]
+  ids: string[]
   toggle: (product: Product) => void
   remove: (productId: string) => void
   has: (productId: string) => boolean
@@ -13,25 +15,39 @@ interface WishlistState {
 export const useWishlist = create<WishlistState>()(
   persist(
     (set, get) => ({
-      items: [],
+      ids: [],
       toggle: (product) => {
         set((state) => {
-          if (state.items.some((i) => i.id === product.id)) {
-            return { items: state.items.filter((i) => i.id !== product.id) }
+          if (state.ids.includes(product.id)) {
+            return { ids: state.ids.filter((id) => id !== product.id) }
           }
-          return { items: [...state.items, product] }
+          return { ids: [...state.ids, product.id] }
         })
       },
       remove: (productId) => {
-        set((state) => ({
-          items: state.items.filter((i) => i.id !== productId),
-        }))
+        set((state) => ({ ids: state.ids.filter((id) => id !== productId) }))
       },
-      has: (productId) => get().items.some((i) => i.id === productId),
-      clear: () => set({ items: [] }),
+      has: (productId) => get().ids.includes(productId),
+      clear: () => set({ ids: [] }),
     }),
     {
       name: "elezaby-wishlist",
+      partialize: (state) => ({ ids: state.ids }),
+      version: 2,
+      migrate: (persisted: any) => {
+        if (persisted && Array.isArray(persisted.items) && !persisted.ids) {
+          return { ids: persisted.items.map((p: Product) => p.id) }
+        }
+        return persisted
+      },
     }
   )
 )
+
+export function useWishlistItems(): Product[] {
+  const ids = useWishlist((s) => s.ids)
+  return useMemo(
+    () => ids.map((id) => findProduct(id)).filter((p): p is Product => !!p),
+    [ids]
+  )
+}
