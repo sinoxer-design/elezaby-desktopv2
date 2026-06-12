@@ -16,7 +16,7 @@ export default function SearchResultsPage() {
 
   return (
     <div className="bg-ivory min-h-screen">
-      <div className="main-container py-10 lg:py-14">
+      <div className="main-container py-10 lg:py-14 max-md:py-6">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-elezaby-taupe mb-6">
           <Link
@@ -31,11 +31,11 @@ export default function SearchResultsPage() {
           </span>
         </nav>
 
-        <header className="mb-10 max-w-3xl">
+        <header className="mb-10 max-md:mb-6 max-w-3xl">
           <span className="eyebrow text-elezaby-gold mb-3 block">
             You searched for
           </span>
-          <h1 className="font-heading text-4xl lg:text-5xl font-semibold text-elezaby-navy tracking-tight">
+          <h1 className="font-heading text-4xl lg:text-5xl max-md:text-2xl font-semibold text-elezaby-navy tracking-tight">
             Results for{" "}
             <span className="font-serif italic text-elezaby-gold">"{q}"</span>
           </h1>
@@ -46,7 +46,7 @@ export default function SearchResultsPage() {
         </header>
 
         {results.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card p-16 text-center">
+          <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card p-16 max-md:p-8 text-center">
             <div className="w-16 h-16 rounded-full bg-elezaby-sand flex items-center justify-center mx-auto mb-5">
               <SearchIcon className="w-7 h-7 text-elezaby-navy" />
             </div>

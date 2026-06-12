@@ -115,7 +115,7 @@ export default function FrequentlyBoughtTogether({ anchor, suggestions }: Props)
             <p className="text-xs font-semibold text-[#4A5A6D] uppercase tracking-wider">
               {chosen.length} item{chosen.length === 1 ? "" : "s"} selected
             </p>
-            <p className="text-3xl font-bold text-[#1a3a6e] mt-2">
+            <p className="text-3xl max-md:text-2xl font-bold text-[#1a3a6e] mt-2">
               {formatPrice(bundleTotal)}
             </p>
             {bundleSavings > 0 && (

@@ -35,6 +35,21 @@ function hydrate(lines: StoredLine[]): CartItem[] {
   })
 }
 
+// Shape persisted by v1, which stored full cart items under `items`.
+interface LegacyPersistedCart {
+  items: Array<Pick<CartItem, "id" | "quantity" | "selectedSize">>
+}
+
+function isLegacyPersistedCart(state: unknown): state is LegacyPersistedCart {
+  return (
+    typeof state === "object" &&
+    state !== null &&
+    "items" in state &&
+    Array.isArray(state.items) &&
+    !("lines" in state)
+  )
+}
+
 export const useCart = create<CartState>()(
   persist(
     (set, get) => ({
@@ -95,17 +110,17 @@ export const useCart = create<CartState>()(
       name: "elezaby-cart",
       partialize: (state) => ({ lines: state.lines }),
       version: 2,
-      migrate: (persisted: any) => {
+      migrate: (persisted: unknown) => {
         // v1 persisted full CartItem[] as `items`; extract minimal lines.
-        if (persisted?.items && !persisted.lines) {
-          const lines: StoredLine[] = persisted.items.map((i: any) => ({
+        if (isLegacyPersistedCart(persisted)) {
+          const lines: StoredLine[] = persisted.items.map((i) => ({
             id: i.id,
             quantity: i.quantity,
             selectedSize: i.selectedSize,
           }))
           return { lines }
         }
-        return persisted
+        return persisted as { lines: StoredLine[] }
       },
     }
   )

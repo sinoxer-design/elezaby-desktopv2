@@ -63,11 +63,11 @@ export default function StoreAvailability({ productId }: Props) {
               <li
                 key={store.id}
                 className={cn(
-                  "flex items-center gap-3 p-3 rounded-xl border border-elezaby-sand bg-ivory/40 hover:border-gold-200 hover:bg-white transition-colors",
+                  "flex items-center gap-3 p-3 rounded-xl border border-elezaby-sand bg-ivory/40 hover:border-gold-200 hover:bg-white transition-colors max-md:flex-col max-md:items-start max-md:gap-2",
                   status === "out" && "opacity-70"
                 )}
               >
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 max-md:w-full">
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-semibold text-elezaby-charcoal truncate">
                       {store.name}
@@ -82,7 +82,7 @@ export default function StoreAvailability({ productId }: Props) {
                       <span className="truncate">{store.address}</span>
                     </span>
                   </div>
-                  <div className="mt-0.5 flex items-center gap-3 text-[11px] text-elezaby-taupe">
+                  <div className="mt-0.5 flex items-center gap-3 text-[11px] text-elezaby-taupe max-md:flex-wrap">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3 text-elezaby-gold" />
                       {store.hours}

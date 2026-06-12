@@ -6,10 +6,10 @@ import { bestSellers } from "@/data/products"
 export default function BestSellersGrid() {
   return (
     <section>
-      <div className="flex items-end justify-between mb-8">
+      <div className="flex items-end max-md:flex-col max-md:items-start max-md:gap-3 justify-between mb-8 max-md:mb-6">
         <div>
           <span className="ornament-divider mb-3">Trusted by Thousands</span>
-          <h2 className="font-heading text-3xl lg:text-4xl font-semibold text-elezaby-navy tracking-tight">
+          <h2 className="font-heading text-3xl max-md:text-2xl lg:text-4xl font-semibold text-elezaby-navy tracking-tight">
             Best <span className="font-serif italic font-medium text-elezaby-gold">Sellers</span>
           </h2>
           <p className="text-sm text-elezaby-taupe mt-2">

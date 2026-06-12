@@ -67,7 +67,7 @@ export default function CheckoutUpsell({ products }: Props) {
                 onClick={() => handleAdd(p)}
                 aria-label={`Add ${p.name} to cart`}
                 className={cn(
-                  "w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors shadow-card",
+                  "w-8 h-8 max-md:w-10 max-md:h-10 rounded-full flex items-center justify-center shrink-0 transition-colors shadow-card",
                   added
                     ? "bg-green-500 text-white"
                     : "bg-elezaby-navy text-white hover:bg-elezaby-navy-hover"

@@ -99,8 +99,8 @@ function MegaPanel({
       onMouseLeave={scheduleClose}
     >
       <div className="bg-white border-t border-elezaby-sand shadow-premium">
-        <div className="main-container py-10">
-          <div className="grid grid-cols-12 gap-10">
+        <div className="main-container py-10 max-lg:py-6">
+          <div className="grid grid-cols-12 gap-10 max-lg:gap-6">
             <div className="col-span-3 pe-6 border-e border-elezaby-sand">
               <span className="eyebrow text-elezaby-gold">Explore</span>
               <div className="mt-2 flex items-center gap-2 text-elezaby-navy">
@@ -127,7 +127,7 @@ function MegaPanel({
 
             <div
               className={cn(
-                "col-span-6 grid gap-x-8 gap-y-1 divide-x divide-elezaby-sand",
+                "col-span-6 max-lg:col-span-9 grid gap-x-8 gap-y-1 divide-x divide-elezaby-sand",
                 columnCount === 1 && "grid-cols-1",
                 columnCount === 2 && "grid-cols-2",
                 columnCount === 3 && "grid-cols-3"
@@ -155,7 +155,7 @@ function MegaPanel({
               ))}
             </div>
 
-            <div className="col-span-3">
+            <div className="col-span-3 max-lg:hidden">
               <div className="relative h-full min-h-[240px] rounded-3xl overflow-hidden bg-elezaby-navy shadow-premium">
                 <img
                   src={`/mega/${item.to.replace("/categories/", "")}.jpg`}
@@ -283,7 +283,7 @@ export default function NavBar() {
     <nav
       ref={navRef}
       aria-label="Primary"
-      className="bg-white border-b border-elezaby-sand"
+      className="bg-white border-b border-elezaby-sand max-md:hidden"
     >
       <div className="main-container h-12 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-1 shrink-0">

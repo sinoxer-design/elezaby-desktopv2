@@ -12,6 +12,19 @@ interface RecentlyViewedState {
 
 const MAX_ITEMS = 10
 
+// Shape persisted by v1, which stored full Product[] under `items`.
+function isLegacyPersistedState(
+  state: unknown
+): state is { items: Array<Pick<Product, "id">> } {
+  return (
+    typeof state === "object" &&
+    state !== null &&
+    "items" in state &&
+    Array.isArray(state.items) &&
+    !("ids" in state)
+  )
+}
+
 export const useRecentlyViewed = create<RecentlyViewedState>()(
   persist(
     (set) => ({
@@ -28,11 +41,11 @@ export const useRecentlyViewed = create<RecentlyViewedState>()(
       name: "elezaby-recently-viewed",
       partialize: (state) => ({ ids: state.ids }),
       version: 2,
-      migrate: (persisted: any) => {
-        if (persisted && Array.isArray(persisted.items) && !persisted.ids) {
-          return { ids: persisted.items.map((p: Product) => p.id).slice(0, MAX_ITEMS) }
+      migrate: (persisted: unknown) => {
+        if (isLegacyPersistedState(persisted)) {
+          return { ids: persisted.items.map((p) => p.id).slice(0, MAX_ITEMS) }
         }
-        return persisted
+        return persisted as { ids: string[] }
       },
     }
   )

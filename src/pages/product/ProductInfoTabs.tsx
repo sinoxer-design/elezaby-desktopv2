@@ -163,7 +163,7 @@ export default function ProductInfoTabs({ product }: ProductInfoTabsProps) {
       <div
         role="tablist"
         aria-label="Product information"
-        className="flex border-b border-elezaby-sand bg-ivory/40"
+        className="flex border-b border-elezaby-sand bg-ivory/40 max-md:overflow-x-auto scrollbar-none"
       >
         {tabs.map(({ key, label, Icon }) => {
           const active = tab === key
@@ -175,7 +175,7 @@ export default function ProductInfoTabs({ product }: ProductInfoTabsProps) {
               aria-selected={active}
               onClick={() => setTab(key)}
               className={cn(
-                "flex-1 flex items-center justify-center gap-2 px-4 py-4 text-sm font-semibold border-b-2 transition-colors",
+                "flex-1 flex items-center justify-center gap-2 px-4 py-4 text-sm font-semibold border-b-2 transition-colors max-md:shrink-0 max-md:whitespace-nowrap",
                 active
                   ? "text-elezaby-navy border-elezaby-gold bg-white"
                   : "text-elezaby-taupe border-transparent hover:text-elezaby-navy hover:bg-white/40"

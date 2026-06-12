@@ -9,6 +9,7 @@ import {
   MapPin,
   Store,
   X,
+  Menu,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -18,6 +19,7 @@ import { useWishlist } from "@/features/wishlist/store"
 import { useAuth } from "@/features/auth/store"
 import { useUI } from "@/features/ui/store"
 import SearchSuggestions from "@/features/search/SearchSuggestions"
+import MobileMenu from "@/layout/MobileMenu"
 import { cn } from "@/lib/utils"
 
 export default function TopBar() {
@@ -36,6 +38,7 @@ export default function TopBar() {
   const searchWrapperRef = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState("")
   const [showSuggestions, setShowSuggestions] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   // Keyboard shortcut: "/" focuses search
   useEffect(() => {
@@ -85,13 +88,23 @@ export default function TopBar() {
 
   return (
     <header className="bg-white border-b border-elezaby-sand shadow-xs">
-      <div className="main-container h-[72px] flex items-center gap-6">
+      <div className="main-container h-[72px] flex items-center gap-6 max-md:h-auto max-md:flex-wrap max-md:gap-x-2 max-md:gap-y-2 max-md:py-2.5">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Open menu"
+          className="md:hidden rounded-full text-elezaby-navy hover:bg-elezaby-sand"
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          <Menu className="w-5 h-5" />
+        </Button>
+
         {/* Logo */}
         <Link to="/" className="flex items-center shrink-0">
           <img
             src="/logo-light.png"
             alt="Elezaby Pharmacy"
-            className="h-11 w-auto object-contain"
+            className="h-11 w-auto object-contain max-md:h-9"
           />
         </Link>
 
@@ -141,7 +154,10 @@ export default function TopBar() {
         </div>
 
         {/* Search */}
-        <div ref={searchWrapperRef} className="flex-1 max-w-2xl relative">
+        <div
+          ref={searchWrapperRef}
+          className="flex-1 max-w-2xl relative max-md:order-last max-md:basis-full max-md:max-w-none"
+        >
           <form onSubmit={handleSearch}>
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-elezaby-taupe pointer-events-none" />
             <Input
@@ -184,12 +200,12 @@ export default function TopBar() {
         </div>
 
         {/* Right: Icons */}
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-1 shrink-0 max-md:ms-auto">
           <Button
             variant="ghost"
             size="icon"
             aria-label="Notifications"
-            className="relative rounded-full text-elezaby-navy hover:bg-elezaby-sand"
+            className="relative rounded-full text-elezaby-navy hover:bg-elezaby-sand max-md:hidden"
           >
             <Bell className="w-5 h-5" />
             <span className="absolute top-2 right-2 w-2 h-2 bg-elezaby-gold rounded-full ring-2 ring-white" />
@@ -233,7 +249,7 @@ export default function TopBar() {
             )}
           </Button>
 
-          <div className="w-px h-8 bg-elezaby-sand mx-1" />
+          <div className="w-px h-8 bg-elezaby-sand mx-1 max-md:hidden" />
 
           {/* Conditional Sign in / Account button */}
           {isSignedIn ? (
@@ -266,6 +282,8 @@ export default function TopBar() {
           )}
         </div>
       </div>
+
+      <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} />
     </header>
   )
 }

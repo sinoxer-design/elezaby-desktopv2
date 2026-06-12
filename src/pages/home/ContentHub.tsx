@@ -31,7 +31,7 @@ const articles = [
 export default function ContentHub() {
   return (
     <section>
-      <div className="flex items-end justify-between mb-6">
+      <div className="flex items-end max-md:flex-wrap max-md:gap-3 justify-between mb-6">
         <div>
           <h2 className="section-title text-2xl">Health tips & videos</h2>
           <p className="text-sm text-[#4A5A6D] mt-1">
@@ -40,7 +40,7 @@ export default function ContentHub() {
         </div>
         <button
           type="button"
-          className="flex items-center gap-1 text-sm font-semibold text-[#3ab3e8] hover:text-[#1a3a6e]"
+          className="flex items-center gap-1 max-md:py-2 text-sm font-semibold text-[#3ab3e8] hover:text-[#1a3a6e]"
         >
           Browse all <ArrowRight className="w-3.5 h-3.5" />
         </button>
@@ -81,7 +81,7 @@ export default function ContentHub() {
         </div>
 
         {/* Article list */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 space-y-4 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-4 md:max-lg:space-y-0">
           {articles.map((a) => (
             <article
               key={a.title}

@@ -11,7 +11,7 @@ const pills = [
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden h-full bg-elezaby-sand">
+    <section className="relative overflow-hidden h-full max-lg:min-h-[520px] bg-elezaby-sand">
       <img
         src="/hero_baby_mom.jpg"
         alt=""
@@ -28,11 +28,12 @@ export default function Hero() {
             "linear-gradient(90deg, rgba(246,248,250,0.97) 0%, rgba(246,248,250,0.85) 35%, rgba(246,248,250,0.3) 60%, rgba(246,248,250,0) 100%)",
         }}
       />
+      <div aria-hidden className="absolute inset-0 bg-ivory/60 md:hidden" />
 
-      <div className="relative h-full flex flex-col justify-center px-12 lg:px-16 py-10 max-w-[640px]">
+      <div className="relative h-full flex flex-col justify-center px-12 max-md:px-5 lg:px-16 py-10 max-md:py-8 max-w-[640px]">
         <span className="eyebrow text-elezaby-cyan mb-4">Since 1975</span>
 
-        <h1 className="font-heading text-5xl lg:text-6xl font-bold text-elezaby-charcoal leading-[1.05] tracking-tight mb-5">
+        <h1 className="font-heading text-5xl max-md:text-3xl lg:text-6xl font-bold text-elezaby-charcoal leading-[1.05] tracking-tight mb-5">
           Your health
           <br />
           <span className="gradient-text">partner</span>
@@ -43,7 +44,7 @@ export default function Hero() {
           300 EGP, 24-hour express on request.
         </p>
 
-        <div className="flex items-center gap-4 mb-10">
+        <div className="flex items-center max-md:flex-col max-md:items-stretch gap-4 mb-10 max-md:mb-6">
           <Button
             size="lg"
             asChild
@@ -55,7 +56,7 @@ export default function Hero() {
           </Button>
           <Link
             to="/deals"
-            className="gold-underline text-elezaby-navy text-sm font-medium uppercase tracking-[0.2em] py-2"
+            className="gold-underline text-elezaby-navy text-sm font-medium uppercase tracking-[0.2em] py-2 max-md:py-2.5 max-md:text-center"
           >
             View Today's Deals
           </Link>
@@ -66,7 +67,7 @@ export default function Hero() {
             <Link
               key={label}
               to={to}
-              className="group inline-flex items-center gap-2 bg-white border border-elezaby-sand text-elezaby-navy text-sm font-medium px-4 py-2 rounded-full hover:border-elezaby-gold hover:bg-gold-50 transition-all"
+              className="group inline-flex items-center gap-2 bg-white border border-elezaby-sand text-elezaby-navy text-sm font-medium px-4 py-2 max-md:py-2.5 rounded-full hover:border-elezaby-gold hover:bg-gold-50 transition-all"
             >
               <Icon className="w-3.5 h-3.5 text-elezaby-gold group-hover:text-elezaby-gold transition-colors" />
               {label}

@@ -25,10 +25,10 @@ export default function CategoryTiles() {
 
   return (
     <section>
-      <div className="flex items-end justify-between mb-8">
+      <div className="flex items-end max-md:flex-col max-md:items-start max-md:gap-4 justify-between mb-8 max-md:mb-6">
         <div>
           <span className="eyebrow text-elezaby-gold mb-2 block">Curated Aisles</span>
-          <h2 className="font-heading text-3xl lg:text-4xl font-semibold text-elezaby-navy tracking-tight">
+          <h2 className="font-heading text-3xl max-md:text-2xl lg:text-4xl font-semibold text-elezaby-navy tracking-tight">
             Shop by need
           </h2>
           <p className="text-sm text-elezaby-taupe mt-2 max-w-md">
@@ -40,7 +40,7 @@ export default function CategoryTiles() {
             type="button"
             onClick={() => setTab("categories")}
             className={cn(
-              "px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.18em] transition-all",
+              "px-5 max-md:px-4 py-2 max-md:py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.18em] transition-all",
               tab === "categories"
                 ? "bg-elezaby-navy text-ivory shadow-card"
                 : "text-elezaby-taupe hover:text-elezaby-navy"
@@ -52,7 +52,7 @@ export default function CategoryTiles() {
             type="button"
             onClick={() => setTab("symptoms")}
             className={cn(
-              "px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.18em] transition-all",
+              "px-5 max-md:px-4 py-2 max-md:py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.18em] transition-all",
               tab === "symptoms"
                 ? "bg-elezaby-navy text-ivory shadow-card"
                 : "text-elezaby-taupe hover:text-elezaby-navy"
@@ -63,7 +63,7 @@ export default function CategoryTiles() {
         </div>
       </div>
 
-      <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
+      <div className="grid grid-cols-4 md:grid-cols-6 md:max-lg:grid-cols-4 lg:grid-cols-8 gap-4 max-md:gap-2">
         {items.slice(0, 8).map((item) => {
           return (
             <Link

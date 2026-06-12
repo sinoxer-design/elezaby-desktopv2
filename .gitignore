@@ -27,3 +27,6 @@ dist-ssr
 *.tsbuildinfo
 .vercel
 .env*.local
+
+# Claude Code session worktrees
+.claude/worktrees/

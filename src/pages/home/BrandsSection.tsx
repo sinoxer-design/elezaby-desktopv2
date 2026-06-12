@@ -5,7 +5,7 @@ import { skincareBrands } from "@/data/categories"
 export default function BrandsSection() {
   return (
     <section>
-      <div className="flex items-end justify-between mb-8">
+      <div className="flex items-end max-md:flex-col max-md:items-start max-md:gap-3 justify-between mb-8 max-md:mb-6">
         <div>
           <span className="eyebrow text-elezaby-cyan mb-2 block">Maison de Confiance</span>
           <h2 className="font-heading text-2xl lg:text-3xl font-semibold text-elezaby-navy tracking-tight">

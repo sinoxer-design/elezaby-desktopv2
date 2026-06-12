@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import {
   ArrowLeft,
@@ -78,9 +78,13 @@ export default function AuthPage() {
       : ["welcome", "credentials", "success"]
   const currentIndex = stepsForMode.indexOf(step)
 
-  useEffect(() => {
-    if (params.get("mode") === "signin") setMode("signin")
-  }, [params])
+  // Sync mode with the URL when the query param changes after mount
+  const urlMode = params.get("mode")
+  const [prevUrlMode, setPrevUrlMode] = useState(urlMode)
+  if (urlMode !== prevUrlMode) {
+    setPrevUrlMode(urlMode)
+    if (urlMode === "signin") setMode("signin")
+  }
 
   const toggleInterest = (key: string) =>
     setInterests((prev) =>
@@ -193,10 +197,10 @@ export default function AuthPage() {
       {/* Right form panel */}
       <main className="lg:col-span-3 flex flex-col min-h-screen bg-ivory">
         {/* Mini topbar */}
-        <div className="flex items-center justify-between p-6 lg:p-8">
+        <div className="flex items-center justify-between p-6 lg:p-8 max-md:px-5">
           <Link
             to="/"
-            className="flex items-center lg:hidden"
+            className="flex items-center lg:hidden max-md:min-h-11"
             aria-label="Back to home"
           >
             <img
@@ -209,7 +213,7 @@ export default function AuthPage() {
             <button
               type="button"
               onClick={back}
-              className="flex items-center gap-1.5 text-sm text-elezaby-taupe hover:text-elezaby-navy font-medium transition-colors"
+              className="flex items-center gap-1.5 text-sm text-elezaby-taupe hover:text-elezaby-navy font-medium transition-colors max-md:min-h-11"
             >
               <ArrowLeft className="w-4 h-4" />
               Back
@@ -220,13 +224,13 @@ export default function AuthPage() {
 
           <Link
             to="/"
-            className="text-sm text-elezaby-taupe hover:text-elezaby-navy font-medium gold-underline"
+            className="text-sm text-elezaby-taupe hover:text-elezaby-navy font-medium gold-underline max-md:inline-flex max-md:items-center max-md:min-h-11"
           >
             Continue as guest
           </Link>
         </div>
 
-        <div className="flex-1 flex items-center justify-center px-6 pb-10">
+        <div className="flex-1 flex items-center justify-center px-6 pb-10 max-md:px-5">
           <div className="w-full max-w-md">
             {/* Progress dots */}
             {step !== "welcome" && step !== "success" && (
@@ -257,7 +261,7 @@ export default function AuthPage() {
                 <span className="ornament-divider mb-5">
                   Free · 60-second signup
                 </span>
-                <h2 className="font-heading text-4xl font-semibold text-elezaby-navy mb-3 tracking-tight">
+                <h2 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy mb-3 tracking-tight">
                   Begin your edit
                 </h2>
                 <p className="font-serif italic text-lg text-elezaby-taupe mb-8">
@@ -345,7 +349,7 @@ export default function AuthPage() {
                 <span className="eyebrow text-elezaby-gold mb-3 block">
                   {mode === "signup" ? "New here" : "Welcome"}
                 </span>
-                <h2 className="font-heading text-4xl font-semibold text-elezaby-navy mb-2 tracking-tight">
+                <h2 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy mb-2 tracking-tight">
                   {mode === "signup"
                     ? "Create your account"
                     : "Welcome back"}
@@ -358,13 +362,13 @@ export default function AuthPage() {
 
                 <div className="space-y-4">
                   {mode === "signup" && (
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 max-md:grid-cols-1 gap-3">
                       <FormField label="First name" Icon={UserIcon}>
                         <Input
                           value={firstName}
                           onChange={(e) => setFirstName(e.target.value)}
                           placeholder="John"
-                          className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
+                          className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold max-md:min-h-11"
                         />
                       </FormField>
                       <FormField label="Last name">
@@ -372,7 +376,7 @@ export default function AuthPage() {
                           value={lastName}
                           onChange={(e) => setLastName(e.target.value)}
                           placeholder="Doe"
-                          className="bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
+                          className="bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold max-md:min-h-11"
                         />
                       </FormField>
                     </div>
@@ -384,7 +388,7 @@ export default function AuthPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
+                      className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold max-md:min-h-11"
                     />
                   </FormField>
 
@@ -394,14 +398,14 @@ export default function AuthPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="At least 6 characters"
-                      className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
+                      className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold max-md:min-h-11"
                     />
                   </FormField>
 
                   {mode === "signin" && (
                     <a
                       href="#"
-                      className="block text-right text-xs font-semibold text-elezaby-navy gold-underline w-fit ms-auto"
+                      className="block text-right text-xs font-semibold text-elezaby-navy gold-underline w-fit ms-auto max-md:flex max-md:items-center max-md:min-h-11"
                     >
                       Forgot password?
                     </a>
@@ -452,7 +456,7 @@ export default function AuthPage() {
                 <span className="eyebrow text-elezaby-gold mb-3 block">
                   About you
                 </span>
-                <h2 className="font-heading text-4xl font-semibold text-elezaby-navy mb-2 tracking-tight">
+                <h2 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy mb-2 tracking-tight">
                   A bit about you
                 </h2>
                 <p className="font-serif italic text-lg text-elezaby-taupe mb-8">
@@ -466,7 +470,7 @@ export default function AuthPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="01xxxxxxxxx"
-                      className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
+                      className="pl-10 bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold max-md:min-h-11"
                     />
                   </FormField>
 
@@ -475,7 +479,7 @@ export default function AuthPage() {
                       type="date"
                       value={dob}
                       onChange={(e) => setDob(e.target.value)}
-                      className="bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold"
+                      className="bg-elezaby-sand/50 border-elezaby-sand focus:border-elezaby-gold max-md:min-h-11"
                     />
                   </FormField>
 
@@ -530,7 +534,7 @@ export default function AuthPage() {
                 <span className="eyebrow text-elezaby-gold mb-3 block">
                   Tailor it
                 </span>
-                <h2 className="font-heading text-4xl font-semibold text-elezaby-navy mb-2 tracking-tight">
+                <h2 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy mb-2 tracking-tight">
                   What matters to you?
                 </h2>
                 <p className="font-serif italic text-lg text-elezaby-taupe mb-7">
@@ -603,7 +607,7 @@ export default function AuthPage() {
                   <Check className="w-10 h-10 text-elezaby-navy" />
                 </div>
                 <span className="ornament-divider mb-4">Welcome</span>
-                <h2 className="font-heading text-4xl font-semibold text-elezaby-navy mb-2 tracking-tight">
+                <h2 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy mb-2 tracking-tight">
                   You're all set{firstName ? `, ${firstName}` : ""}
                 </h2>
                 <p className="font-serif italic text-lg text-elezaby-taupe mb-7">

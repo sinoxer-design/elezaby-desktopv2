@@ -30,11 +30,11 @@ export default function DailyDealsGrid() {
 
   return (
     <section>
-      <div className="flex items-end justify-between mb-8">
+      <div className="flex items-end max-md:flex-col max-md:items-start max-md:gap-3 justify-between mb-8 max-md:mb-6">
         <div>
           <span className="eyebrow text-elezaby-gold mb-2 block">Today Only</span>
-          <div className="flex items-center gap-3">
-            <h2 className="font-heading text-3xl lg:text-4xl font-semibold text-elezaby-navy tracking-tight">
+          <div className="flex items-center max-md:flex-wrap gap-3">
+            <h2 className="font-heading text-3xl max-md:text-2xl lg:text-4xl font-semibold text-elezaby-navy tracking-tight">
               Daily <span className="font-serif italic font-medium text-elezaby-gold">Deals</span>
             </h2>
             <div className="flex items-center gap-1.5 bg-elezaby-navy text-ivory text-xs font-semibold px-3 py-1.5 rounded-full">

@@ -191,7 +191,7 @@ export default function ProductCard({ product, className, compact }: ProductCard
                 type="button"
                 onClick={handleDecrement}
                 aria-label={cartQty === 1 ? "Remove from cart" : "Decrease quantity"}
-                className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-elezaby-navy-hover transition-colors"
+                className="w-7 h-7 max-md:w-8 max-md:h-8 rounded-full flex items-center justify-center hover:bg-elezaby-navy-hover transition-colors"
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
@@ -202,7 +202,7 @@ export default function ProductCard({ product, className, compact }: ProductCard
                 type="button"
                 onClick={handleIncrement}
                 aria-label="Increase quantity"
-                className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-elezaby-navy-hover transition-colors"
+                className="w-7 h-7 max-md:w-8 max-md:h-8 rounded-full flex items-center justify-center hover:bg-elezaby-navy-hover transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
@@ -213,7 +213,7 @@ export default function ProductCard({ product, className, compact }: ProductCard
               onClick={handleAdd}
               aria-label="Add to cart"
               className={cn(
-                "w-8 h-8 rounded-full flex items-center justify-center transition-colors shrink-0 shadow-card",
+                "w-8 h-8 max-md:w-9 max-md:h-9 rounded-full flex items-center justify-center transition-colors shrink-0 shadow-card",
                 justAdded
                   ? "bg-green-500 text-white"
                   : "bg-elezaby-navy text-ivory hover:bg-elezaby-navy-hover"

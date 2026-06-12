@@ -16,9 +16,9 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="bg-ivory min-h-screen">
-        <div className="main-container py-24 text-center">
+        <div className="main-container py-24 max-md:py-12 text-center">
           <span className="ornament-divider mb-6">Your basket</span>
-          <h1 className="font-heading text-4xl lg:text-5xl font-semibold text-elezaby-navy mb-3">
+          <h1 className="font-heading text-4xl lg:text-5xl max-md:text-2xl font-semibold text-elezaby-navy mb-3">
             Your cart is empty
           </h1>
           <p className="font-serif italic text-lg text-elezaby-taupe mb-8 max-w-md mx-auto">
@@ -39,7 +39,7 @@ export default function CartPage() {
           <span className="eyebrow text-elezaby-gold mb-3 block">
             Your selection
           </span>
-          <h1 className="font-heading text-4xl lg:text-5xl font-semibold text-elezaby-navy tracking-tight">
+          <h1 className="font-heading text-4xl lg:text-5xl max-md:text-2xl font-semibold text-elezaby-navy tracking-tight">
             Your Cart
           </h1>
           <p className="font-serif italic text-lg text-elezaby-taupe mt-2">
@@ -54,13 +54,13 @@ export default function CartPage() {
               {items.map((item) => (
                 <div
                   key={`${item.id}-${item.selectedSize ?? ""}`}
-                  className="flex gap-5 p-6"
+                  className="flex gap-5 p-6 max-md:gap-4 max-md:p-4"
                 >
                   {/* Sand placeholder tile */}
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-28 h-28 shrink-0 rounded-2xl bg-elezaby-sand object-cover"
+                    className="w-28 h-28 max-md:w-16 max-md:h-16 shrink-0 rounded-2xl bg-elezaby-sand object-cover"
                   />
 
                   <div className="flex-1 min-w-0">
@@ -74,7 +74,7 @@ export default function CartPage() {
                       </p>
                     )}
 
-                    <div className="flex items-center justify-between mt-5">
+                    <div className="flex items-center justify-between mt-5 max-md:mt-3 max-md:flex-wrap max-md:gap-2">
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
@@ -85,7 +85,7 @@ export default function CartPage() {
                               item.selectedSize
                             )
                           }
-                          className="w-8 h-8 rounded-full border border-elezaby-sand text-elezaby-navy flex items-center justify-center hover:border-elezaby-gold hover:text-elezaby-gold transition-colors"
+                          className="w-8 h-8 max-md:w-10 max-md:h-10 rounded-full border border-elezaby-sand text-elezaby-navy flex items-center justify-center hover:border-elezaby-gold hover:text-elezaby-gold transition-colors"
                           aria-label="Decrease"
                         >
                           <Minus className="w-3.5 h-3.5" />
@@ -102,13 +102,13 @@ export default function CartPage() {
                               item.selectedSize
                             )
                           }
-                          className="w-8 h-8 rounded-full border border-elezaby-sand text-elezaby-navy flex items-center justify-center hover:border-elezaby-gold hover:text-elezaby-gold transition-colors"
+                          className="w-8 h-8 max-md:w-10 max-md:h-10 rounded-full border border-elezaby-sand text-elezaby-navy flex items-center justify-center hover:border-elezaby-gold hover:text-elezaby-gold transition-colors"
                           aria-label="Increase"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                      <p className="font-serif italic text-2xl text-elezaby-navy">
+                      <p className="font-serif italic text-2xl max-md:text-xl text-elezaby-navy">
                         {formatPrice(item.price * item.quantity)}
                       </p>
                     </div>
@@ -118,7 +118,7 @@ export default function CartPage() {
                     type="button"
                     onClick={() => removeItem(item.id, item.selectedSize)}
                     aria-label="Remove"
-                    className="text-elezaby-taupe hover:text-red-600 p-2 self-start transition-colors"
+                    className="text-elezaby-taupe hover:text-red-600 p-2 max-md:p-3 self-start transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -164,7 +164,7 @@ export default function CartPage() {
                   <div className="h-px bg-ivory/15 my-4" />
                   <div className="flex justify-between items-baseline">
                     <span className="font-heading text-base">Total</span>
-                    <span className="font-serif italic text-3xl text-elezaby-gold">
+                    <span className="font-serif italic text-3xl max-md:text-2xl text-elezaby-gold">
                       {formatPrice(totalPrice + delivery)}
                     </span>
                   </div>

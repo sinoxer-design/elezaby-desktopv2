@@ -24,14 +24,14 @@ export default function AppDownloadPanel() {
         className="absolute inset-0 pattern-arabesque opacity-10 pointer-events-none"
       />
 
-      <div className="relative h-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center px-12 lg:px-16 py-10">
+      <div className="relative h-full grid grid-cols-1 lg:grid-cols-12 gap-10 max-md:gap-6 items-center px-12 max-md:px-5 lg:px-16 py-10 max-md:py-8">
         <div className="lg:col-span-5">
           <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.28em] bg-ivory/10 backdrop-blur px-4 py-1.5 rounded-full border border-gold-200/30 text-gold-200">
             <Smartphone className="w-3 h-3" />
             Elezaby App
           </span>
 
-          <h2 className="font-heading text-3xl xl:text-5xl font-semibold leading-[1.05] tracking-tight mt-5 text-ivory">
+          <h2 className="font-heading text-3xl max-md:text-2xl xl:text-5xl font-semibold leading-[1.05] tracking-tight mt-5 text-ivory">
             Your pharmacy,
             <br />
             <span className="font-serif italic font-medium text-gold-200">in your pocket</span>

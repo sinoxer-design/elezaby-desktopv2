@@ -72,7 +72,7 @@ export default function CartPanel() {
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-20 h-20 shrink-0 rounded-2xl bg-elezaby-sand object-cover"
+                      className="w-20 h-20 max-md:w-16 max-md:h-16 shrink-0 rounded-2xl bg-elezaby-sand object-cover"
                     />
                     <div className="flex-1 min-w-0">
                       <p className="eyebrow text-elezaby-gold text-[10px]">
@@ -86,7 +86,7 @@ export default function CartPanel() {
                           Size: {item.selectedSize}
                         </p>
                       )}
-                      <div className="flex items-center justify-between mt-2.5">
+                      <div className="flex items-center justify-between mt-2.5 max-md:flex-wrap max-md:gap-y-1">
                         <p className="font-serif italic text-base text-elezaby-navy">
                           {formatPrice(item.price)}
                         </p>
@@ -100,7 +100,7 @@ export default function CartPanel() {
                                 item.selectedSize
                               )
                             }
-                            className="w-7 h-7 rounded-full bg-white border border-elezaby-sand flex items-center justify-center hover:border-elezaby-gold hover:text-elezaby-gold text-elezaby-navy transition-colors"
+                            className="w-7 h-7 max-md:w-10 max-md:h-10 rounded-full bg-white border border-elezaby-sand flex items-center justify-center hover:border-elezaby-gold hover:text-elezaby-gold text-elezaby-navy transition-colors"
                             aria-label="Decrease quantity"
                           >
                             <Minus className="w-3 h-3" />
@@ -117,7 +117,7 @@ export default function CartPanel() {
                                 item.selectedSize
                               )
                             }
-                            className="w-7 h-7 rounded-full bg-white border border-elezaby-sand flex items-center justify-center hover:border-elezaby-gold hover:text-elezaby-gold text-elezaby-navy transition-colors"
+                            className="w-7 h-7 max-md:w-10 max-md:h-10 rounded-full bg-white border border-elezaby-sand flex items-center justify-center hover:border-elezaby-gold hover:text-elezaby-gold text-elezaby-navy transition-colors"
                             aria-label="Increase quantity"
                           >
                             <Plus className="w-3 h-3" />
@@ -129,7 +129,7 @@ export default function CartPanel() {
                       type="button"
                       onClick={() => removeItem(item.id, item.selectedSize)}
                       aria-label="Remove item"
-                      className="text-elezaby-taupe hover:text-red-600 p-1 self-start transition-colors"
+                      className="text-elezaby-taupe hover:text-red-600 p-1 max-md:p-3 self-start transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

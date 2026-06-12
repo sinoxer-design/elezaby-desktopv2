@@ -34,7 +34,7 @@ export interface CartItem extends Product {
   selectedSize?: string
 }
 
-export interface WishlistItem extends Product {}
+export type WishlistItem = Product
 
 export interface Order {
   id: string

@@ -101,7 +101,7 @@ export default function AccountPage() {
 
   return (
     <div className="bg-ivory min-h-screen">
-      <div className="main-container py-10 lg:py-14">
+      <div className="main-container py-10 max-md:py-6 lg:py-14">
         <div className="grid grid-cols-12 gap-8">
           {/* Sidebar */}
           <aside className="col-span-12 lg:col-span-3">
@@ -125,7 +125,7 @@ export default function AccountPage() {
                   <p className="text-xs text-ivory/60 mt-0.5">{user.email}</p>
                 </div>
               </div>
-              <nav className="bg-elezaby-navy py-3 px-3 space-y-0.5">
+              <nav className="bg-elezaby-navy py-3 px-3 space-y-0.5 max-md:flex max-md:flex-row max-md:items-center max-md:gap-2 max-md:space-y-0 max-md:overflow-x-auto scrollbar-none">
                 {tabs.map(({ key, label, Icon }) => {
                   const active = current === key
                   return (
@@ -133,14 +133,14 @@ export default function AccountPage() {
                       key={key}
                       to={`/account${key === "dashboard" ? "" : `/${key}`}`}
                       className={cn(
-                        "relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors",
+                        "relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors max-md:shrink-0 max-md:whitespace-nowrap max-md:rounded-full",
                         active
                           ? "bg-ivory/5 text-ivory"
                           : "text-ivory/70 hover:text-ivory hover:bg-ivory/5"
                       )}
                     >
                       {active && (
-                        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-elezaby-gold rounded-full" />
+                        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-elezaby-gold rounded-full max-md:hidden" />
                       )}
                       <Icon
                         className={cn(
@@ -163,7 +163,7 @@ export default function AccountPage() {
                     signOut()
                     navigate("/")
                   }}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-ivory/60 hover:text-ivory hover:bg-ivory/5 w-full mt-2 border-t border-ivory/10 pt-4"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-ivory/60 hover:text-ivory hover:bg-ivory/5 w-full mt-2 border-t border-ivory/10 pt-4 max-md:w-auto max-md:shrink-0 max-md:mt-0 max-md:border-t-0 max-md:pt-2.5 max-md:whitespace-nowrap max-md:rounded-full"
                 >
                   <LogOut className="w-4 h-4" />
                   Sign out
@@ -222,7 +222,7 @@ function DashboardTab({ user }: { user: AuthUser }) {
     <div className="space-y-7">
       <header>
         <span className="eyebrow text-elezaby-gold mb-3 block">Dashboard</span>
-        <h1 className="font-heading text-4xl font-semibold text-elezaby-navy tracking-tight">
+        <h1 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy tracking-tight">
           Welcome back, {user.firstName}
         </h1>
         <p className="font-serif italic text-lg text-elezaby-taupe mt-2">
@@ -267,12 +267,12 @@ function DashboardTab({ user }: { user: AuthUser }) {
           {mockOrders.slice(0, 3).map((o) => (
             <div
               key={o.id}
-              className="flex items-center gap-4 py-4 first:pt-0 last:pb-0"
+              className="flex items-center gap-4 py-4 first:pt-0 last:pb-0 max-md:flex-wrap"
             >
               <div className="w-11 h-11 rounded-full bg-elezaby-sand flex items-center justify-center">
                 <Package className="w-4 h-4 text-elezaby-navy" />
               </div>
-              <div className="flex-1 min-w-0">
+              <div className="flex-1 min-w-0 max-md:basis-[calc(100%_-_3.75rem)]">
                 <p className="font-heading font-semibold text-elezaby-navy text-sm">
                   {o.id}
                 </p>
@@ -286,7 +286,7 @@ function DashboardTab({ user }: { user: AuthUser }) {
                 </p>
               </div>
               <StatusBadge status={o.status} />
-              <p className="font-serif italic text-elezaby-navy w-24 text-right text-lg">
+              <p className="font-serif italic text-elezaby-navy w-24 text-right text-lg max-md:ms-auto">
                 {formatPrice(o.total)}
               </p>
             </div>
@@ -316,7 +316,7 @@ function OrdersTab() {
     <div className="space-y-6">
       <header>
         <span className="eyebrow text-elezaby-gold mb-3 block">Orders</span>
-        <h1 className="font-heading text-4xl font-semibold text-elezaby-navy tracking-tight">
+        <h1 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy tracking-tight">
           My orders
         </h1>
       </header>
@@ -432,7 +432,7 @@ function OrdersTab() {
                   <Button
                     variant="default"
                     size="sm"
-                    className="flex-1 bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory"
+                    className="flex-1 bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory max-md:h-10"
                   >
                     <Truck className="w-4 h-4" />
                     Track package
@@ -462,7 +462,7 @@ function OrdersTab() {
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card p-12 text-center text-elezaby-taupe font-serif italic">
+            <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card p-12 max-md:p-6 text-center text-elezaby-taupe font-serif italic">
               Select an order to view details.
             </div>
           )}
@@ -478,13 +478,13 @@ function AddressesTab() {
       <header className="flex items-end justify-between">
         <div>
           <span className="eyebrow text-elezaby-gold mb-3 block">Addresses</span>
-          <h1 className="font-heading text-4xl font-semibold text-elezaby-navy tracking-tight">
+          <h1 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy tracking-tight">
             Saved addresses
           </h1>
         </div>
         <Button
           size="sm"
-          className="bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory"
+          className="bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory max-md:h-10"
         >
           <Plus className="w-4 h-4" />
           Add new
@@ -533,15 +533,15 @@ function WishlistTab({ items }: { items: Product[] }) {
     <div className="space-y-6">
       <header>
         <span className="eyebrow text-elezaby-gold mb-3 block">Wishlist</span>
-        <h1 className="font-heading text-4xl font-semibold text-elezaby-navy tracking-tight">
+        <h1 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy tracking-tight">
           Wishlist
-          <span className="font-serif italic text-elezaby-gold ms-3 text-2xl">
+          <span className="font-serif italic text-elezaby-gold ms-3 text-2xl max-md:text-xl">
             ({items.length})
           </span>
         </h1>
       </header>
       {items.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card py-16 text-center">
+        <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card py-16 max-md:py-8 text-center">
           <div className="w-16 h-16 rounded-full bg-elezaby-sand mx-auto flex items-center justify-center mb-4">
             <Heart className="w-7 h-7 text-elezaby-navy" />
           </div>
@@ -570,13 +570,13 @@ function PrescriptionsTab() {
         <span className="eyebrow text-elezaby-gold mb-3 block">
           Prescriptions
         </span>
-        <h1 className="font-heading text-4xl font-semibold text-elezaby-navy tracking-tight">
+        <h1 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy tracking-tight">
           Your prescriptions
         </h1>
       </header>
 
       {/* Upload zone */}
-      <div className="bg-white rounded-3xl border-2 border-dashed border-elezaby-gold/40 p-10 text-center hover:bg-elezaby-sand/40 cursor-pointer transition-colors">
+      <div className="bg-white rounded-3xl border-2 border-dashed border-elezaby-gold/40 p-10 max-md:p-6 text-center hover:bg-elezaby-sand/40 cursor-pointer transition-colors">
         <div className="w-14 h-14 mx-auto rounded-full bg-elezaby-gold/15 flex items-center justify-center mb-4">
           <Upload className="w-6 h-6 text-elezaby-gold" />
         </div>
@@ -587,7 +587,7 @@ function PrescriptionsTab() {
           Drag & drop an image or PDF — our pharmacists will respond within
           1 hour.
         </p>
-        <Button variant="outline" size="sm" className="mt-5">
+        <Button variant="outline" size="sm" className="mt-5 max-md:h-10">
           Choose file
         </Button>
       </div>
@@ -668,10 +668,10 @@ function FamilyTab() {
 
   return (
     <div className="space-y-6">
-      <header className="flex items-end justify-between">
+      <header className="flex items-end justify-between max-md:flex-col max-md:items-start max-md:gap-4">
         <div>
           <span className="eyebrow text-elezaby-gold mb-3 block">Profiles</span>
-          <h1 className="font-heading text-4xl font-semibold text-elezaby-navy tracking-tight">
+          <h1 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy tracking-tight">
             Family
           </h1>
           <p className="font-serif italic text-lg text-elezaby-taupe mt-2 max-w-lg">
@@ -807,7 +807,7 @@ function SettingsTab({ user }: { user: AuthUser }) {
     <div className="space-y-6">
       <header>
         <span className="eyebrow text-elezaby-gold mb-3 block">Settings</span>
-        <h1 className="font-heading text-4xl font-semibold text-elezaby-navy tracking-tight">
+        <h1 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy tracking-tight">
           Account settings
         </h1>
       </header>

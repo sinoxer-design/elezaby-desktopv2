@@ -64,7 +64,7 @@ const tiles: Tile[] = [
 
 const sizeClass: Record<Tile["size"], string> = {
   wide: "md:col-span-2 md:row-span-1 h-[220px]",
-  tall: "md:col-span-1 md:row-span-2 h-[460px]",
+  tall: "md:col-span-1 md:row-span-2 h-[460px] max-md:h-[220px]",
   square: "md:col-span-1 md:row-span-1 h-[220px]",
 }
 
@@ -80,7 +80,7 @@ export default function PromoMosaic() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[220px]">
+      <div className="grid grid-cols-1 md:grid-cols-4 md:max-lg:grid-cols-2 gap-4 auto-rows-[220px]">
         {tiles.map((t) => (
           <Link
             key={t.title}

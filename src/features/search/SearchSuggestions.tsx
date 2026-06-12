@@ -48,7 +48,7 @@ export default function SearchSuggestions({
   }, [onClose])
 
   return (
-    <div className="absolute top-[calc(100%+8px)] left-0 right-0 bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden z-50 max-h-[calc(100vh-140px)] overflow-y-auto">
+    <div className="absolute top-[calc(100%+8px)] left-0 right-0 bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden z-50 max-h-[calc(100vh-140px)] max-md:max-h-[60vh] overflow-y-auto">
       {/* Empty query — trending */}
       {!trimmed && (
         <div className="p-4">

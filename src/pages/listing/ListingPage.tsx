@@ -1,12 +1,19 @@
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { useParams, useLocation, Link } from "react-router-dom"
 import { X } from "lucide-react"
 import { products } from "@/data/products"
 import { categories, brands } from "@/data/categories"
 import ProductGrid from "@/features/product-card/ProductGrid"
-import FilterSidebar, { defaultFilters, type ListingFilters } from "@/pages/listing/FilterSidebar"
+import FilterSidebar, { type ListingFilters } from "@/pages/listing/FilterSidebar"
+import { defaultFilters } from "@/pages/listing/filters"
 import SortBar, { type SortKey } from "@/pages/listing/SortBar"
 import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet"
 import { cn, formatPrice } from "@/lib/utils"
 import type { Category, Product } from "@/types"
 
@@ -126,17 +133,24 @@ export default function ListingPage() {
   const [sort, setSort] = useState<SortKey>("featured")
   const [view, setView] = useState<"grid" | "list">("grid")
   const [page, setPage] = useState(1)
+  const [filtersOpen, setFiltersOpen] = useState(false)
 
   // Reset page + filters when the route changes
-  useEffect(() => {
+  const [prevInitialFilters, setPrevInitialFilters] = useState(initialFilters)
+  if (initialFilters !== prevInitialFilters) {
+    setPrevInitialFilters(initialFilters)
     setFilters(initialFilters)
     setPage(1)
-  }, [initialFilters])
+  }
 
-  // Reset to page 1 whenever filters change
-  useEffect(() => {
+  // Reset to page 1 whenever filters or sort change
+  const [prevFilters, setPrevFilters] = useState(filters)
+  const [prevSort, setPrevSort] = useState(sort)
+  if (filters !== prevFilters || sort !== prevSort) {
+    setPrevFilters(filters)
+    setPrevSort(sort)
     setPage(1)
-  }, [filters, sort])
+  }
 
   const filtered = useMemo(
     () => applySort(applyFilters(base, filters), sort),
@@ -206,9 +220,9 @@ export default function ListingPage() {
 
   return (
     <div className="bg-ivory min-h-screen">
-      <div className="main-container py-10 lg:py-14">
+      <div className="main-container py-10 lg:py-14 max-md:py-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs text-elezaby-taupe mb-6">
+        <nav className="flex items-center gap-2 text-xs text-elezaby-taupe mb-6 max-md:overflow-x-auto max-md:whitespace-nowrap scrollbar-none">
           <Link
             to="/"
             className="hover:text-elezaby-navy transition-colors uppercase tracking-[0.18em]"
@@ -233,7 +247,7 @@ export default function ListingPage() {
 
         <div className="grid grid-cols-12 gap-8">
           {/* Filters */}
-          <div className="col-span-12 lg:col-span-3">
+          <div className="col-span-12 lg:col-span-3 max-md:hidden">
             <FilterSidebar
               filters={filters}
               onChange={setFilters}
@@ -251,6 +265,8 @@ export default function ListingPage() {
               onSortChange={setSort}
               view={view}
               onViewChange={setView}
+              onOpenFilters={() => setFiltersOpen(true)}
+              activeFilterCount={countActive(filters)}
             />
 
             {activeChips.length > 0 && (
@@ -280,7 +296,7 @@ export default function ListingPage() {
             )}
 
             {pageItems.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card p-16 text-center">
+              <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card p-16 max-md:p-8 text-center">
                 <span className="ornament-divider mb-5">Nothing found</span>
                 <h2 className="font-heading text-2xl text-elezaby-navy font-semibold mb-2">
                   No products match your edit
@@ -305,7 +321,7 @@ export default function ListingPage() {
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2 mt-12 pt-2">
+              <div className="flex items-center justify-center gap-2 mt-12 pt-2 max-md:flex-wrap">
                 <Button
                   variant="outline"
                   size="sm"
@@ -314,7 +330,7 @@ export default function ListingPage() {
                 >
                   Previous
                 </Button>
-                <div className="flex items-center gap-1.5 mx-2">
+                <div className="flex items-center gap-1.5 mx-2 max-md:flex-wrap max-md:justify-center">
                   {Array.from({ length: totalPages }).map((_, i) => {
                     const n = i + 1
                     const active = n === clampedPage
@@ -347,6 +363,23 @@ export default function ListingPage() {
             )}
           </div>
         </div>
+
+        <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
+          <SheetContent side="left" className="w-[320px] max-w-[85vw] p-0">
+            <SheetTitle className="sr-only">Filters</SheetTitle>
+            <SheetDescription className="sr-only">
+              Refine the product list
+            </SheetDescription>
+            <div className="flex-1 overflow-y-auto p-4">
+              <FilterSidebar
+                filters={filters}
+                onChange={setFilters}
+                onReset={() => setFilters(initialFilters)}
+                activeCount={countActive(filters)}
+              />
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </div>
   )

@@ -14,16 +14,6 @@ export interface ListingFilters {
   onSaleOnly: boolean
 }
 
-export const defaultFilters: ListingFilters = {
-  categories: [],
-  brands: [],
-  priceMin: 0,
-  priceMax: 2500,
-  minRating: 0,
-  inStockOnly: false,
-  onSaleOnly: false,
-}
-
 interface FilterSidebarProps {
   filters: ListingFilters
   onChange: (next: ListingFilters) => void
@@ -153,7 +143,7 @@ export default function FilterSidebar({
                     })
                   }
                   className={cn(
-                    "flex items-center gap-2 px-2.5 py-2 rounded-full w-full text-left transition-colors",
+                    "flex items-center gap-2 px-2.5 py-2 rounded-full w-full text-left transition-colors max-md:min-h-10",
                     active
                       ? "bg-elezaby-sand text-elezaby-navy"
                       : "text-elezaby-taupe hover:bg-ivory hover:text-elezaby-navy"
@@ -246,7 +236,7 @@ function PremiumCheckbox({
   label: string
 }) {
   return (
-    <label className="group flex items-center gap-3 cursor-pointer text-elezaby-taupe hover:text-elezaby-navy transition-colors">
+    <label className="group flex items-center gap-3 cursor-pointer text-elezaby-taupe hover:text-elezaby-navy transition-colors max-md:min-h-10">
       <span
         className={cn(
           "relative w-4 h-4 rounded-[5px] border transition-colors flex items-center justify-center shrink-0",
@@ -283,7 +273,7 @@ function FilterGroup({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center justify-between w-full text-left"
+        className="flex items-center justify-between w-full text-left max-md:min-h-10"
       >
         <span className="eyebrow text-elezaby-gold">{title}</span>
         <ChevronDown

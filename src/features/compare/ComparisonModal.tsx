@@ -77,7 +77,7 @@ export default function ComparisonModal() {
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 sm:p-8">
+    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 sm:p-8 max-md:p-2">
       {/* Backdrop */}
       <div
         aria-hidden
@@ -90,10 +90,10 @@ export default function ComparisonModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="compare-title"
-        className="relative bg-white rounded-3xl border border-elezaby-sand shadow-premium w-full max-w-6xl max-h-[calc(100vh-3rem)] flex flex-col overflow-hidden"
+        className="relative bg-white rounded-3xl border border-elezaby-sand shadow-premium w-full max-w-6xl max-md:max-w-[calc(100vw-1rem)] max-h-[calc(100vh-3rem)] flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <header className="flex items-center justify-between gap-4 px-6 py-4 border-b border-elezaby-sand">
+        <header className="flex items-center justify-between gap-4 px-6 py-4 max-md:px-4 border-b border-elezaby-sand">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-elezaby-cyan">
               Product comparison
@@ -109,7 +109,7 @@ export default function ComparisonModal() {
             type="button"
             onClick={close}
             aria-label="Close comparison"
-            className="w-9 h-9 rounded-full border border-elezaby-sand text-elezaby-taupe hover:text-elezaby-navy hover:border-elezaby-navy flex items-center justify-center transition-colors"
+            className="w-9 h-9 max-md:w-10 max-md:h-10 max-md:shrink-0 rounded-full border border-elezaby-sand text-elezaby-taupe hover:text-elezaby-navy hover:border-elezaby-navy flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -119,14 +119,15 @@ export default function ComparisonModal() {
         <div className="flex-1 overflow-y-auto">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px]">
             {/* Left: columns + spec table */}
-            <div className="p-6 lg:border-r lg:border-elezaby-sand min-w-0">
+            <div className="p-6 max-md:p-3 lg:border-r lg:border-elezaby-sand min-w-0">
               {/* Columns */}
               <div
                 className={cn(
-                  "grid gap-4 mb-6",
+                  "grid gap-4 max-md:gap-2.5 mb-6",
                   columns.length === 1 && "grid-cols-1 max-w-xs",
                   columns.length === 2 && "grid-cols-2",
-                  columns.length === 3 && "grid-cols-3"
+                  columns.length === 3 &&
+                    "grid-cols-3 max-md:grid-cols-[repeat(3,minmax(10rem,1fr))] max-md:overflow-x-auto"
                 )}
               >
                 {columns.map((p, i) => {
@@ -199,7 +200,7 @@ export default function ComparisonModal() {
                         <Button
                           size="sm"
                           onClick={() => handleAdd(p)}
-                          className="mt-3 w-full"
+                          className="mt-3 w-full max-md:h-10"
                         >
                           {added ? (
                             <>
@@ -216,7 +217,7 @@ export default function ComparisonModal() {
                           size="sm"
                           variant="outline"
                           disabled
-                          className="mt-3 w-full opacity-70"
+                          className="mt-3 w-full max-md:h-10 opacity-70"
                         >
                           Out of stock
                         </Button>
@@ -234,7 +235,13 @@ export default function ComparisonModal() {
                     Specifications
                   </p>
                 </div>
-                <div className="divide-y divide-elezaby-sand">
+                <div className="max-md:overflow-x-auto">
+                  <div
+                    className={cn(
+                      "divide-y divide-elezaby-sand",
+                      columns.length === 3 && "max-md:min-w-[30rem]"
+                    )}
+                  >
                   {/* Price row first */}
                   <SpecRow
                     label="Price"
@@ -271,12 +278,13 @@ export default function ComparisonModal() {
                       columnCount={columns.length}
                     />
                   ))}
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Right: picker */}
-            <aside className="p-6 bg-ivory/60">
+            <aside className="p-6 max-md:p-4 bg-ivory/60">
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-elezaby-cyan">
                 Add to compare
               </p>
@@ -370,9 +378,10 @@ function SpecRow({
     <div
       className={cn(
         "grid px-4 py-3 text-xs",
-        columnCount === 1 && "grid-cols-[140px_1fr]",
-        columnCount === 2 && "grid-cols-[140px_1fr_1fr]",
-        columnCount === 3 && "grid-cols-[140px_1fr_1fr_1fr]"
+        columnCount === 1 && "grid-cols-[140px_1fr] max-md:grid-cols-[100px_1fr]",
+        columnCount === 2 && "grid-cols-[140px_1fr_1fr] max-md:grid-cols-[100px_1fr_1fr]",
+        columnCount === 3 &&
+          "grid-cols-[140px_1fr_1fr_1fr] max-md:grid-cols-[100px_1fr_1fr_1fr]"
       )}
     >
       <span className="font-semibold text-elezaby-taupe uppercase tracking-wider text-[10px]">

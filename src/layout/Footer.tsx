@@ -45,14 +45,14 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="shell-footer relative bg-elezaby-navy text-ivory pt-20 pb-8 overflow-hidden">
+    <footer className="shell-footer relative bg-elezaby-navy text-ivory pt-20 max-md:pt-12 pb-8 overflow-hidden">
       <div className="absolute inset-0 pattern-arabesque opacity-10 pointer-events-none" />
 
       <div className="main-container relative">
         {/* Top grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
+        <div className="grid grid-cols-1 max-md:grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-12 max-md:gap-8 mb-16 max-md:mb-10">
           {/* Brand */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 max-md:col-span-2">
             <img
               src="/logo-dark.png"
               alt="Elezaby Pharmacy"
@@ -155,14 +155,14 @@ export default function Footer() {
           </div>
 
           {/* Newsletter */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 max-md:col-span-2">
             <h3 className="font-heading font-semibold mb-2 text-base text-ivory">
               Stay Updated
             </h3>
             <p className="text-sm text-ivory/70 mb-5">
               Health tips and exclusive offers, delivered.
             </p>
-            <form className="flex gap-2">
+            <form className="flex max-md:flex-col gap-2">
               <Input
                 type="email"
                 placeholder="Your email"
@@ -172,7 +172,7 @@ export default function Footer() {
                 variant="gold"
                 size="icon"
                 aria-label="Subscribe"
-                className="shrink-0"
+                className="shrink-0 max-md:w-full"
               >
                 <Send className="w-4 h-4" />
               </Button>
@@ -219,7 +219,7 @@ export default function Footer() {
             © 2026 Elezaby Pharmacy. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center max-md:flex-wrap max-md:justify-center gap-4 text-xs">
             {legalLinks.map((l, i) => (
               <span key={l.label} className="flex items-center gap-4">
                 <Link
@@ -235,7 +235,7 @@ export default function Footer() {
             ))}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center max-md:flex-wrap max-md:justify-center gap-4">
             {/* Language switcher (decorative) */}
             <div className="flex items-center gap-2 text-xs">
               <span className="font-semibold text-elezaby-gold">EN</span>

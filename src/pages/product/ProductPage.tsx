@@ -43,13 +43,20 @@ export default function ProductPage() {
   )
   const [activeImage, setActiveImage] = useState(0)
 
-  useEffect(() => {
+  // Reset selection state when navigating to a different product
+  const productId = product?.id
+  const [prevProductId, setPrevProductId] = useState(productId)
+  if (productId !== prevProductId) {
+    setPrevProductId(productId)
     if (product) {
-      addRecent(product)
       setSelectedSize(product.sizes?.[0])
       setQty(1)
       setActiveImage(0)
     }
+  }
+
+  useEffect(() => {
+    if (product) addRecent(product)
   }, [product, addRecent])
 
   if (!product) {
@@ -81,7 +88,7 @@ export default function ProductPage() {
   return (
     <div className="main-container py-10">
       {/* Breadcrumbs with gold separators */}
-      <nav className="flex items-center gap-2 text-xs text-elezaby-taupe mb-8">
+      <nav className="flex items-center gap-2 text-xs text-elezaby-taupe mb-8 max-md:overflow-x-auto max-md:whitespace-nowrap scrollbar-none">
         <Link to="/" className="hover:text-elezaby-navy transition-colors">Home</Link>
         <span className="text-elezaby-gold">/</span>
         <Link
@@ -96,7 +103,7 @@ export default function ProductPage() {
         </span>
       </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-md:gap-6">
         {/* Gallery */}
         <div className="lg:col-span-7">
           <div className="bg-white rounded-3xl border border-elezaby-sand aspect-square overflow-hidden shadow-card">
@@ -128,7 +135,7 @@ export default function ProductPage() {
         {/* Buy box */}
         <div className="lg:col-span-5">
           <p className="eyebrow text-elezaby-gold mb-3">{product.brand}</p>
-          <h1 className="font-heading text-4xl lg:text-5xl font-semibold text-elezaby-charcoal leading-[1.05] tracking-tight mb-4">
+          <h1 className="font-heading text-4xl lg:text-5xl max-md:text-2xl font-semibold text-elezaby-charcoal leading-[1.05] tracking-tight mb-4">
             {product.name}
           </h1>
 
@@ -150,8 +157,8 @@ export default function ProductPage() {
             </span>
           </div>
 
-          <div className="flex items-baseline gap-3 mb-8">
-            <span className="font-serif italic text-5xl font-semibold text-elezaby-navy leading-none">
+          <div className="flex items-baseline gap-3 mb-8 max-md:flex-wrap">
+            <span className="font-serif italic text-5xl max-md:text-3xl font-semibold text-elezaby-navy leading-none">
               {formatPrice(product.price)}
             </span>
             {product.originalPrice && (

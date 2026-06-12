@@ -100,9 +100,9 @@ export default function CheckoutPage() {
   if (items.length === 0 && step !== "confirmed") {
     return (
       <div className="bg-ivory min-h-screen">
-        <div className="main-container py-24 text-center">
+        <div className="main-container py-24 max-md:py-12 text-center">
           <span className="ornament-divider mb-6">Checkout</span>
-          <h1 className="font-heading text-4xl font-semibold text-elezaby-navy mb-3">
+          <h1 className="font-heading text-4xl max-md:text-2xl font-semibold text-elezaby-navy mb-3">
             Your cart is empty
           </h1>
           <p className="font-serif italic text-lg text-elezaby-taupe mb-8">
@@ -119,12 +119,12 @@ export default function CheckoutPage() {
   if (step === "confirmed") {
     return (
       <div className="bg-ivory min-h-screen">
-        <div className="main-container py-24 text-center">
+        <div className="main-container py-24 max-md:py-12 text-center">
           <div className="w-20 h-20 rounded-full bg-elezaby-gold mx-auto flex items-center justify-center mb-6 shadow-gold">
             <Check className="w-10 h-10 text-elezaby-navy" />
           </div>
           <span className="ornament-divider mb-4">Confirmed</span>
-          <h1 className="font-heading text-4xl lg:text-5xl font-semibold text-elezaby-navy mb-3">
+          <h1 className="font-heading text-4xl lg:text-5xl max-md:text-2xl font-semibold text-elezaby-navy mb-3">
             Thank you for your order
           </h1>
           <p className="text-elezaby-taupe mb-1">
@@ -138,7 +138,7 @@ export default function CheckoutPage() {
             A confirmation has been sent to{" "}
             <strong>{address.email || "your email"}</strong>.
           </p>
-          <div className="flex justify-center gap-3">
+          <div className="flex justify-center gap-3 max-md:flex-col">
             <Button asChild size="xl">
               <Link to="/account/orders">View my orders</Link>
             </Button>
@@ -167,13 +167,13 @@ export default function CheckoutPage() {
           <span className="eyebrow text-elezaby-gold mb-3 block">
             Step {currentStepIndex + 1} of {steps.length}
           </span>
-          <h1 className="font-heading text-4xl lg:text-5xl font-semibold text-elezaby-navy tracking-tight">
+          <h1 className="font-heading text-4xl lg:text-5xl max-md:text-2xl font-semibold text-elezaby-navy tracking-tight">
             Checkout
           </h1>
         </header>
 
         {/* Stepper */}
-        <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card p-7 mb-8">
+        <div className="bg-white rounded-3xl border border-elezaby-sand shadow-card p-7 max-md:p-4 mb-8">
           <div className="flex items-center justify-between">
             {steps.map((s, i) => {
               const done = i < currentStepIndex
@@ -183,7 +183,7 @@ export default function CheckoutPage() {
                   <div className="flex flex-col items-center">
                     <div
                       className={cn(
-                        "w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold transition-colors border-2",
+                        "w-11 h-11 max-md:w-9 max-md:h-9 rounded-full flex items-center justify-center text-sm font-bold transition-colors border-2",
                         done && "bg-elezaby-gold border-elezaby-gold text-elezaby-navy",
                         active &&
                           "bg-elezaby-navy border-elezaby-navy text-ivory",
@@ -196,7 +196,7 @@ export default function CheckoutPage() {
                     </div>
                     <p
                       className={cn(
-                        "mt-2 text-[11px] font-semibold uppercase tracking-[0.18em]",
+                        "mt-2 text-[11px] max-md:text-[10px] font-semibold uppercase tracking-[0.18em] max-md:tracking-[0.12em]",
                         active
                           ? "text-elezaby-navy"
                           : done
@@ -210,7 +210,7 @@ export default function CheckoutPage() {
                   {i < steps.length - 1 && (
                     <div
                       className={cn(
-                        "flex-1 h-px mx-3 mb-5",
+                        "flex-1 h-px mx-3 mb-5 max-md:mx-1.5 max-md:mb-4",
                         done ? "bg-elezaby-gold" : "bg-elezaby-sand"
                       )}
                     />
@@ -226,7 +226,7 @@ export default function CheckoutPage() {
           <div className="col-span-12 lg:col-span-8">
             {/* Step 1: Address */}
             {step === "address" && (
-              <section className="bg-white rounded-3xl border border-elezaby-sand shadow-premium p-8">
+              <section className="bg-white rounded-3xl border border-elezaby-sand shadow-premium p-8 max-md:p-5">
                 <span className="eyebrow text-elezaby-gold mb-3 block">
                   Address
                 </span>
@@ -318,7 +318,7 @@ export default function CheckoutPage() {
             {step === "delivery" && (
               <div className="space-y-5">
                 {/* Delivery Time */}
-                <section className="bg-white rounded-3xl border border-elezaby-sand shadow-premium p-8">
+                <section className="bg-white rounded-3xl border border-elezaby-sand shadow-premium p-8 max-md:p-5">
                   <header className="flex items-center gap-4 mb-6">
                     <IconTile Icon={Clock} />
                     <div>
@@ -331,7 +331,7 @@ export default function CheckoutPage() {
                     </div>
                   </header>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 max-md:grid-cols-1 gap-4">
                     <TimeTile
                       active={deliveryWindow === "next"}
                       onClick={() => setDeliveryWindow("next")}
@@ -381,7 +381,7 @@ export default function CheckoutPage() {
                 </section>
 
                 {/* Delivery Preferences */}
-                <section className="bg-white rounded-3xl border border-elezaby-sand shadow-premium p-8">
+                <section className="bg-white rounded-3xl border border-elezaby-sand shadow-premium p-8 max-md:p-5">
                   <header className="flex items-center gap-4 mb-6">
                     <IconTile Icon={DoorOpen} />
                     <div>
@@ -394,7 +394,7 @@ export default function CheckoutPage() {
                     </div>
                   </header>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 max-md:grid-cols-1 gap-3">
                     <PrefChip
                       active={preference === "leave-at-door"}
                       onClick={() =>
@@ -437,7 +437,7 @@ export default function CheckoutPage() {
 
             {/* Step 3: Payment Method */}
             {step === "payment" && (
-              <section className="bg-white rounded-3xl border border-elezaby-sand shadow-premium p-8">
+              <section className="bg-white rounded-3xl border border-elezaby-sand shadow-premium p-8 max-md:p-5">
                 <header className="flex items-center gap-4 mb-6">
                   <IconTile Icon={CreditCard} />
                   <div>
@@ -543,7 +543,7 @@ export default function CheckoutPage() {
 
             {/* Step 4: Review */}
             {step === "review" && (
-              <section className="bg-white rounded-3xl border border-elezaby-sand shadow-premium p-8 space-y-7">
+              <section className="bg-white rounded-3xl border border-elezaby-sand shadow-premium p-8 max-md:p-5 space-y-7">
                 <div>
                   <span className="eyebrow text-elezaby-gold mb-3 block">
                     Final touches
@@ -626,7 +626,7 @@ export default function CheckoutPage() {
             )}
 
             {/* Nav buttons */}
-            <div className="flex items-center justify-between mt-7">
+            <div className="flex items-center justify-between mt-7 max-md:flex-col max-md:items-stretch max-md:gap-3">
               {step !== "address" ? (
                 <Button variant="outline" size="lg" onClick={goBack}>
                   <ChevronLeft className="w-4 h-4" />
@@ -644,7 +644,7 @@ export default function CheckoutPage() {
                 size="lg"
                 onClick={goNext}
                 disabled={processing}
-                className="min-w-[220px] bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory"
+                className="min-w-[220px] max-md:w-full bg-elezaby-navy hover:bg-elezaby-navy-hover text-ivory"
               >
                 {processing
                   ? "Processing..."
@@ -706,6 +706,7 @@ export default function CheckoutPage() {
                     <Button
                       variant="outline-cyan"
                       size="sm"
+                      className="max-md:h-10"
                       disabled={promoApplied}
                       onClick={applyPromo}
                     >
